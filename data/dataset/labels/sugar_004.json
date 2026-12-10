@@ -1,0 +1,92 @@
+{
+  "report_id": "sugar_004",
+  "report_type": "sugar",
+  "lab_key": "D",
+  "lab_name": "NORTHGATE MEDICAL LAB & COLLECTION CENTRE",
+  "layout": "mono",
+  "generator_scenario": "hypoglycemia_range",
+  "patient": {
+    "name": "Sadia Butt",
+    "age": 64,
+    "sex": "F",
+    "mr_no": "MR-133955",
+    "referred_by": "Dr. Omar Iqbal"
+  },
+  "sample_id": "D88-38953",
+  "collected": "05-Apr-2026 18:00",
+  "reported": "06-Apr-2026 18:36",
+  "title": "BLOOD GLUCOSE",
+  "specimen": "Plasma (Fluoride) / Whole Blood (EDTA)",
+  "note": "HbA1c reference (ADA): Normal < 5.7 %, Prediabetes 5.7-6.4 %, Diabetes >= 6.5 %.",
+  "tests": [
+    {
+      "order": 0,
+      "section": "",
+      "std_name": "hba1c",
+      "name_printed": "HBA1C",
+      "value_printed": "5.4",
+      "unit_printed": "%",
+      "ref_printed": "4.0-5.6",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 5.4,
+      "unit_std": "%",
+      "ref_low_std": 4.0,
+      "ref_high_std": 5.6,
+      "flag": ""
+    }
+  ],
+  "scan_meta": {
+    "rotation_deg": 0.5,
+    "page_corners": [
+      [
+        -7.699999809265137,
+        5.5
+      ],
+      [
+        1233.300048828125,
+        -5.400000095367432
+      ],
+      [
+        1248.699951171875,
+        1748.5
+      ],
+      [
+        7.699999809265137,
+        1759.4000244140625
+      ]
+    ]
+  },
+  "photo_meta": {
+    "level": "medium",
+    "curl_px": 8.5,
+    "rotation_deg": -5.12,
+    "jpeg_quality": 85,
+    "page_corners": [
+      [
+        103.4,
+        225.1
+      ],
+      [
+        1425.4,
+        -6.4
+      ],
+      [
+        1537.4,
+        1806.8
+      ],
+      [
+        238.7,
+        1989.6
+      ]
+    ],
+    "note": "page_corners = approx. corners of the paper in this photo (order: top-left, top-right, bottom-right, bottom-left)"
+  },
+  "files": {
+    "pdf": "pdf/sugar_004.pdf",
+    "scan": "scan/sugar_004_scan.jpg",
+    "photo": "photo/sugar_004_photo.jpg"
+  },
+  "synthetic": true
+}

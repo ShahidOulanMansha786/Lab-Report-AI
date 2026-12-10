@@ -1,0 +1,51 @@
+report_id,report_type,lab,layout,scenario,sex,age,n_tests,n_abnormal,photo_level,file_pdf,file_scan,file_photo
+cbc_001,cbc,CRESCENT VALLEY DIAGNOSTICS,boxed,normal,M,19,14,0,easy,pdf/cbc_001.pdf,scan/cbc_001_scan.jpg,photo/cbc_001_photo.jpg
+cbc_002,cbc,Meridian Pathology Laboratory,open,iron_deficiency_pattern,F,51,14,5,easy,pdf/cbc_002.pdf,scan/cbc_002_scan.jpg,photo/cbc_002_photo.jpg
+cbc_003,cbc,BlueLeaf Clinical Laboratory,band,macrocytic_anemia_pattern,M,45,14,7,medium,pdf/cbc_003.pdf,scan/cbc_003_scan.jpg,photo/cbc_003_photo.jpg
+cbc_004,cbc,NORTHGATE MEDICAL LAB & COLLECTION CENTRE,mono,severe_anemia_pattern,F,56,13,6,medium,pdf/cbc_004.pdf,scan/cbc_004_scan.jpg,photo/cbc_004_photo.jpg
+cbc_005,cbc,CRESCENT VALLEY DIAGNOSTICS,boxed,thrombocytopenia_pattern,F,46,14,1,hard,pdf/cbc_005.pdf,scan/cbc_005_scan.jpg,photo/cbc_005_photo.jpg
+cbc_006,cbc,Meridian Pathology Laboratory,open,leukocytosis_neutrophilia_pattern,F,55,14,3,easy,pdf/cbc_006.pdf,scan/cbc_006_scan.jpg,photo/cbc_006_photo.jpg
+cbc_007,cbc,BlueLeaf Clinical Laboratory,band,leukopenia_pattern,M,71,14,2,easy,pdf/cbc_007.pdf,scan/cbc_007_scan.jpg,photo/cbc_007_photo.jpg
+cbc_008,cbc,NORTHGATE MEDICAL LAB & COLLECTION CENTRE,mono,thrombocytopenia_pattern,F,36,13,1,medium,pdf/cbc_008.pdf,scan/cbc_008_scan.jpg,photo/cbc_008_photo.jpg
+cbc_009,cbc,CRESCENT VALLEY DIAGNOSTICS,boxed,iron_deficiency_pattern,M,73,14,6,medium,pdf/cbc_009.pdf,scan/cbc_009_scan.jpg,photo/cbc_009_photo.jpg
+cbc_010,cbc,Meridian Pathology Laboratory,open,normal,F,68,14,0,hard,pdf/cbc_010.pdf,scan/cbc_010_scan.jpg,photo/cbc_010_photo.jpg
+lft_001,lft,CRESCENT VALLEY DIAGNOSTICS,boxed,normal,F,55,11,0,easy,pdf/lft_001.pdf,scan/lft_001_scan.jpg,photo/lft_001_photo.jpg
+lft_002,lft,Meridian Pathology Laboratory,open,hepatocellular_pattern,M,64,10,8,easy,pdf/lft_002.pdf,scan/lft_002_scan.jpg,photo/lft_002_photo.jpg
+lft_003,lft,BlueLeaf Clinical Laboratory,band,cholestatic_pattern,F,25,11,5,medium,pdf/lft_003.pdf,scan/lft_003_scan.jpg,photo/lft_003_photo.jpg
+lft_004,lft,NORTHGATE MEDICAL LAB & COLLECTION CENTRE,mono,isolated_indirect_hyperbilirubinemia,M,47,9,2,medium,pdf/lft_004.pdf,scan/lft_004_scan.jpg,photo/lft_004_photo.jpg
+lft_005,lft,CRESCENT VALLEY DIAGNOSTICS,boxed,low_albumin_pattern,F,24,11,3,hard,pdf/lft_005.pdf,scan/lft_005_scan.jpg,photo/lft_005_photo.jpg
+lft_006,lft,Meridian Pathology Laboratory,open,mild_transaminase_rise,M,63,10,2,easy,pdf/lft_006.pdf,scan/lft_006_scan.jpg,photo/lft_006_photo.jpg
+lft_007,lft,BlueLeaf Clinical Laboratory,band,mild_transaminase_rise,F,41,11,3,easy,pdf/lft_007.pdf,scan/lft_007_scan.jpg,photo/lft_007_photo.jpg
+lft_008,lft,NORTHGATE MEDICAL LAB & COLLECTION CENTRE,mono,low_albumin_pattern,M,71,9,2,medium,pdf/lft_008.pdf,scan/lft_008_scan.jpg,photo/lft_008_photo.jpg
+lft_009,lft,CRESCENT VALLEY DIAGNOSTICS,boxed,low_albumin_pattern,F,49,11,3,medium,pdf/lft_009.pdf,scan/lft_009_scan.jpg,photo/lft_009_photo.jpg
+lft_010,lft,Meridian Pathology Laboratory,open,low_albumin_pattern,F,48,10,2,hard,pdf/lft_010.pdf,scan/lft_010_scan.jpg,photo/lft_010_photo.jpg
+rft_001,rft,CRESCENT VALLEY DIAGNOSTICS,boxed,normal,F,65,7,0,easy,pdf/rft_001.pdf,scan/rft_001_scan.jpg,photo/rft_001_photo.jpg
+rft_002,rft,Meridian Pathology Laboratory,open,reduced_kidney_function_pattern,F,74,7,5,easy,pdf/rft_002.pdf,scan/rft_002_scan.jpg,photo/rft_002_photo.jpg
+rft_003,rft,BlueLeaf Clinical Laboratory,band,hyperkalemia_pattern,F,62,7,1,medium,pdf/rft_003.pdf,scan/rft_003_scan.jpg,photo/rft_003_photo.jpg
+rft_004,rft,NORTHGATE MEDICAL LAB & COLLECTION CENTRE,mono,hypokalemia_pattern,F,21,7,1,medium,pdf/rft_004.pdf,scan/rft_004_scan.jpg,photo/rft_004_photo.jpg
+rft_005,rft,CRESCENT VALLEY DIAGNOSTICS,boxed,hyponatremia_pattern,M,51,7,1,hard,pdf/rft_005.pdf,scan/rft_005_scan.jpg,photo/rft_005_photo.jpg
+rft_006,rft,Meridian Pathology Laboratory,open,hyperuricemia_pattern,M,35,7,1,easy,pdf/rft_006.pdf,scan/rft_006_scan.jpg,photo/rft_006_photo.jpg
+rft_007,rft,BlueLeaf Clinical Laboratory,band,hyponatremia_pattern,M,46,7,1,easy,pdf/rft_007.pdf,scan/rft_007_scan.jpg,photo/rft_007_photo.jpg
+rft_008,rft,NORTHGATE MEDICAL LAB & COLLECTION CENTRE,mono,hypokalemia_pattern,M,40,7,1,medium,pdf/rft_008.pdf,scan/rft_008_scan.jpg,photo/rft_008_photo.jpg
+rft_009,rft,CRESCENT VALLEY DIAGNOSTICS,boxed,hyperuricemia_pattern,F,71,7,1,medium,pdf/rft_009.pdf,scan/rft_009_scan.jpg,photo/rft_009_photo.jpg
+rft_010,rft,Meridian Pathology Laboratory,open,normal,F,40,7,0,hard,pdf/rft_010.pdf,scan/rft_010_scan.jpg,photo/rft_010_photo.jpg
+sugar_001,sugar,CRESCENT VALLEY DIAGNOSTICS,boxed,normal,F,64,2,0,easy,pdf/sugar_001.pdf,scan/sugar_001_scan.jpg,photo/sugar_001_photo.jpg
+sugar_002,sugar,Meridian Pathology Laboratory,open,prediabetes_range,F,72,2,2,easy,pdf/sugar_002.pdf,scan/sugar_002_scan.jpg,photo/sugar_002_photo.jpg
+sugar_003,sugar,BlueLeaf Clinical Laboratory,band,diabetes_range,F,21,1,1,medium,pdf/sugar_003.pdf,scan/sugar_003_scan.jpg,photo/sugar_003_photo.jpg
+sugar_004,sugar,NORTHGATE MEDICAL LAB & COLLECTION CENTRE,mono,hypoglycemia_range,F,64,1,0,medium,pdf/sugar_004.pdf,scan/sugar_004_scan.jpg,photo/sugar_004_photo.jpg
+sugar_005,sugar,CRESCENT VALLEY DIAGNOSTICS,boxed,normal,F,78,2,0,hard,pdf/sugar_005.pdf,scan/sugar_005_scan.jpg,photo/sugar_005_photo.jpg
+sugar_006,sugar,Meridian Pathology Laboratory,open,prediabetes_range,M,69,1,1,easy,pdf/sugar_006.pdf,scan/sugar_006_scan.jpg,photo/sugar_006_photo.jpg
+sugar_007,sugar,BlueLeaf Clinical Laboratory,band,prediabetes_range,M,35,2,2,easy,pdf/sugar_007.pdf,scan/sugar_007_scan.jpg,photo/sugar_007_photo.jpg
+sugar_008,sugar,NORTHGATE MEDICAL LAB & COLLECTION CENTRE,mono,normal,F,51,3,0,medium,pdf/sugar_008.pdf,scan/sugar_008_scan.jpg,photo/sugar_008_photo.jpg
+sugar_009,sugar,CRESCENT VALLEY DIAGNOSTICS,boxed,hypoglycemia_range,F,66,2,1,medium,pdf/sugar_009.pdf,scan/sugar_009_scan.jpg,photo/sugar_009_photo.jpg
+sugar_010,sugar,Meridian Pathology Laboratory,open,hypoglycemia_range,M,74,1,0,hard,pdf/sugar_010.pdf,scan/sugar_010_scan.jpg,photo/sugar_010_photo.jpg
+dengue_001,dengue,CRESCENT VALLEY DIAGNOSTICS,boxed,negative,M,62,6,0,easy,pdf/dengue_001.pdf,scan/dengue_001_scan.jpg,photo/dengue_001_photo.jpg
+dengue_002,dengue,Meridian Pathology Laboratory,open,early_dengue_ns1_positive,F,66,6,3,easy,pdf/dengue_002.pdf,scan/dengue_002_scan.jpg,photo/dengue_002_photo.jpg
+dengue_003,dengue,BlueLeaf Clinical Laboratory,band,dengue_low_platelets,M,19,6,5,medium,pdf/dengue_003.pdf,scan/dengue_003_scan.jpg,photo/dengue_003_photo.jpg
+dengue_004,dengue,NORTHGATE MEDICAL LAB & COLLECTION CENTRE,mono,dengue_very_low_platelets,M,64,6,6,medium,pdf/dengue_004.pdf,scan/dengue_004_scan.jpg,photo/dengue_004_photo.jpg
+dengue_005,dengue,CRESCENT VALLEY DIAGNOSTICS,boxed,past_infection_igg_only,F,77,6,2,hard,pdf/dengue_005.pdf,scan/dengue_005_scan.jpg,photo/dengue_005_photo.jpg
+dengue_006,dengue,Meridian Pathology Laboratory,open,secondary_dengue_pattern,M,35,6,6,easy,pdf/dengue_006.pdf,scan/dengue_006_scan.jpg,photo/dengue_006_photo.jpg
+dengue_007,dengue,BlueLeaf Clinical Laboratory,band,early_dengue_ns1_positive,M,71,6,3,easy,pdf/dengue_007.pdf,scan/dengue_007_scan.jpg,photo/dengue_007_photo.jpg
+dengue_008,dengue,NORTHGATE MEDICAL LAB & COLLECTION CENTRE,mono,negative,M,39,6,0,medium,pdf/dengue_008.pdf,scan/dengue_008_scan.jpg,photo/dengue_008_photo.jpg
+dengue_009,dengue,CRESCENT VALLEY DIAGNOSTICS,boxed,dengue_very_low_platelets,F,41,6,6,medium,pdf/dengue_009.pdf,scan/dengue_009_scan.jpg,photo/dengue_009_photo.jpg
+dengue_010,dengue,Meridian Pathology Laboratory,open,past_infection_igg_only,M,34,6,1,hard,pdf/dengue_010.pdf,scan/dengue_010_scan.jpg,photo/dengue_010_photo.jpg

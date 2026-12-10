@@ -1,0 +1,126 @@
+{
+  "report_id": "sugar_008",
+  "report_type": "sugar",
+  "lab_key": "D",
+  "lab_name": "NORTHGATE MEDICAL LAB & COLLECTION CENTRE",
+  "layout": "mono",
+  "generator_scenario": "normal",
+  "patient": {
+    "name": "Sadia Javed",
+    "age": 51,
+    "sex": "F",
+    "mr_no": "MR-579798",
+    "referred_by": "Dr. Zain Iqbal"
+  },
+  "sample_id": "D33-20592",
+  "collected": "01-Feb-2026 20:50",
+  "reported": "02-Feb-2026 02:58",
+  "title": "BLOOD GLUCOSE",
+  "specimen": "Plasma (Fluoride) / Whole Blood (EDTA)",
+  "note": "HbA1c reference (ADA): Normal < 5.7 %, Prediabetes 5.7-6.4 %, Diabetes >= 6.5 %.",
+  "tests": [
+    {
+      "order": 0,
+      "section": "",
+      "std_name": "glucose_fasting",
+      "name_printed": "FASTING SUGAR",
+      "value_printed": "98",
+      "unit_printed": "mg/dL",
+      "ref_printed": "70-99",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 98.0,
+      "unit_std": "mg/dL",
+      "ref_low_std": 70,
+      "ref_high_std": 99,
+      "flag": ""
+    },
+    {
+      "order": 1,
+      "section": "",
+      "std_name": "glucose_random",
+      "name_printed": "RANDOM SUGAR",
+      "value_printed": "102",
+      "unit_printed": "mg/dL",
+      "ref_printed": "< 140",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 102.0,
+      "unit_std": "mg/dL",
+      "ref_low_std": null,
+      "ref_high_std": 140,
+      "flag": ""
+    },
+    {
+      "order": 2,
+      "section": "",
+      "std_name": "hba1c",
+      "name_printed": "HBA1C",
+      "value_printed": "5.5",
+      "unit_printed": "%",
+      "ref_printed": "4.0-5.6",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 5.5,
+      "unit_std": "%",
+      "ref_low_std": 4.0,
+      "ref_high_std": 5.6,
+      "flag": ""
+    }
+  ],
+  "scan_meta": {
+    "rotation_deg": -0.04,
+    "page_corners": [
+      [
+        0.699999988079071,
+        -0.5
+      ],
+      [
+        1241.699951171875,
+        0.5
+      ],
+      [
+        1240.300048828125,
+        1754.5
+      ],
+      [
+        -0.699999988079071,
+        1753.5
+      ]
+    ]
+  },
+  "photo_meta": {
+    "level": "medium",
+    "curl_px": 9.2,
+    "rotation_deg": -3.01,
+    "jpeg_quality": 74,
+    "page_corners": [
+      [
+        147.5,
+        277.1
+      ],
+      [
+        1375.9,
+        155.9
+      ],
+      [
+        1459.4,
+        1878.2
+      ],
+      [
+        309.9,
+        1909.6
+      ]
+    ],
+    "note": "page_corners = approx. corners of the paper in this photo (order: top-left, top-right, bottom-right, bottom-left)"
+  },
+  "files": {
+    "pdf": "pdf/sugar_008.pdf",
+    "scan": "scan/sugar_008_scan.jpg",
+    "photo": "photo/sugar_008_photo.jpg"
+  },
+  "synthetic": true
+}

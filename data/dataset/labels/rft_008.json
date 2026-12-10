@@ -1,0 +1,194 @@
+{
+  "report_id": "rft_008",
+  "report_type": "rft",
+  "lab_key": "D",
+  "lab_name": "NORTHGATE MEDICAL LAB & COLLECTION CENTRE",
+  "layout": "mono",
+  "generator_scenario": "hypokalemia_pattern",
+  "patient": {
+    "name": "Omar Akhtar",
+    "age": 40,
+    "sex": "M",
+    "mr_no": "MR-291936",
+    "referred_by": "Dr. Zainab Butt"
+  },
+  "sample_id": "D75-60916",
+  "collected": "03-Apr-2026 20:41",
+  "reported": "04-Apr-2026 21:32",
+  "title": "RENAL FUNCTION TESTS (RFT)",
+  "specimen": "Serum",
+  "note": "eGFR is an estimate and assumes a stable creatinine level.",
+  "tests": [
+    {
+      "order": 0,
+      "section": "Kidney Profile",
+      "std_name": "bun",
+      "name_printed": "BUN",
+      "value_printed": "15.2",
+      "unit_printed": "mg/dL",
+      "ref_printed": "7.0-21.0",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 15.2,
+      "unit_std": "mg/dL",
+      "ref_low_std": 7.0,
+      "ref_high_std": 21.0,
+      "flag": ""
+    },
+    {
+      "order": 1,
+      "section": "Kidney Profile",
+      "std_name": "creatinine",
+      "name_printed": "CREATININE",
+      "value_printed": "0.91",
+      "unit_printed": "mg/dL",
+      "ref_printed": "0.70-1.30",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 0.91,
+      "unit_std": "mg/dL",
+      "ref_low_std": 0.7,
+      "ref_high_std": 1.3,
+      "flag": ""
+    },
+    {
+      "order": 2,
+      "section": "Kidney Profile",
+      "std_name": "uric_acid",
+      "name_printed": "URIC ACID",
+      "value_printed": "4.1",
+      "unit_printed": "mg/dL",
+      "ref_printed": "3.4-7.0",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 4.1,
+      "unit_std": "mg/dL",
+      "ref_low_std": 3.4,
+      "ref_high_std": 7.0,
+      "flag": ""
+    },
+    {
+      "order": 3,
+      "section": "Kidney Profile",
+      "std_name": "egfr",
+      "name_printed": "EGFR",
+      "value_printed": "110",
+      "unit_printed": "mL/min/1.73m2",
+      "ref_printed": "> 60",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 110.0,
+      "unit_std": "mL/min/1.73m2",
+      "ref_low_std": 60,
+      "ref_high_std": null,
+      "flag": ""
+    },
+    {
+      "order": 4,
+      "section": "Electrolytes",
+      "std_name": "sodium",
+      "name_printed": "SODIUM",
+      "value_printed": "137",
+      "unit_printed": "mmol/L",
+      "ref_printed": "135-145",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 137.0,
+      "unit_std": "mmol/L",
+      "ref_low_std": 135,
+      "ref_high_std": 145,
+      "flag": ""
+    },
+    {
+      "order": 5,
+      "section": "Electrolytes",
+      "std_name": "potassium",
+      "name_printed": "POTASSIUM",
+      "value_printed": "2.6",
+      "unit_printed": "mmol/L",
+      "ref_printed": "3.5-5.1",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 2.6,
+      "unit_std": "mmol/L",
+      "ref_low_std": 3.5,
+      "ref_high_std": 5.1,
+      "flag": "L"
+    },
+    {
+      "order": 6,
+      "section": "Electrolytes",
+      "std_name": "chloride",
+      "name_printed": "CHLORIDE",
+      "value_printed": "101",
+      "unit_printed": "mmol/L",
+      "ref_printed": "98-107",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 101.0,
+      "unit_std": "mmol/L",
+      "ref_low_std": 98,
+      "ref_high_std": 107,
+      "flag": ""
+    }
+  ],
+  "scan_meta": {
+    "rotation_deg": -0.29,
+    "page_corners": [
+      [
+        4.5,
+        -3.200000047683716
+      ],
+      [
+        1245.5,
+        3.200000047683716
+      ],
+      [
+        1236.5,
+        1757.199951171875
+      ],
+      [
+        -4.5,
+        1750.800048828125
+      ]
+    ]
+  },
+  "photo_meta": {
+    "level": "medium",
+    "curl_px": 5.0,
+    "rotation_deg": 3.78,
+    "jpeg_quality": 77,
+    "page_corners": [
+      [
+        254.1,
+        130.0
+      ],
+      [
+        1520.5,
+        209.6
+      ],
+      [
+        1408.0,
+        2096.8
+      ],
+      [
+        77.2,
+        1969.2
+      ]
+    ],
+    "note": "page_corners = approx. corners of the paper in this photo (order: top-left, top-right, bottom-right, bottom-left)"
+  },
+  "files": {
+    "pdf": "pdf/rft_008.pdf",
+    "scan": "scan/rft_008_scan.jpg",
+    "photo": "photo/rft_008_photo.jpg"
+  },
+  "synthetic": true
+}

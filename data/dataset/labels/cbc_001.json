@@ -1,0 +1,313 @@
+{
+  "report_id": "cbc_001",
+  "report_type": "cbc",
+  "lab_key": "A",
+  "lab_name": "CRESCENT VALLEY DIAGNOSTICS",
+  "layout": "boxed",
+  "generator_scenario": "normal",
+  "patient": {
+    "name": "Saad Siddiqui",
+    "age": 19,
+    "sex": "M",
+    "mr_no": "MR-671412",
+    "referred_by": "Dr. Mehwish Siddiqui"
+  },
+  "sample_id": "A67-87236",
+  "collected": "29-Apr-2026 09:41",
+  "reported": "29-Apr-2026 15:24",
+  "title": "COMPLETE BLOOD COUNT (CBC)",
+  "specimen": "Whole Blood (EDTA)",
+  "note": "Results relate only to the sample received. Please correlate clinically.",
+  "tests": [
+    {
+      "order": 0,
+      "section": "Haematology",
+      "std_name": "hemoglobin",
+      "name_printed": "Hemoglobin",
+      "value_printed": "15.7",
+      "unit_printed": "g/dL",
+      "ref_printed": "13.0 - 17.0",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 15.7,
+      "unit_std": "g/dL",
+      "ref_low_std": 13.0,
+      "ref_high_std": 17.0,
+      "flag": ""
+    },
+    {
+      "order": 1,
+      "section": "Haematology",
+      "std_name": "rbc",
+      "name_printed": "RBC Count",
+      "value_printed": "5.17",
+      "unit_printed": "x10^6/uL",
+      "ref_printed": "4.50 - 5.90",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 5.17,
+      "unit_std": "10^6/uL",
+      "ref_low_std": 4.5,
+      "ref_high_std": 5.9,
+      "flag": ""
+    },
+    {
+      "order": 2,
+      "section": "Haematology",
+      "std_name": "hct",
+      "name_printed": "Hematocrit (HCT)",
+      "value_printed": "46.9",
+      "unit_printed": "%",
+      "ref_printed": "40.0 - 50.0",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 46.9,
+      "unit_std": "%",
+      "ref_low_std": 40.0,
+      "ref_high_std": 50.0,
+      "flag": ""
+    },
+    {
+      "order": 3,
+      "section": "Haematology",
+      "std_name": "mcv",
+      "name_printed": "MCV",
+      "value_printed": "90.7",
+      "unit_printed": "fL",
+      "ref_printed": "80.0 - 100.0",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 90.7,
+      "unit_std": "fL",
+      "ref_low_std": 80.0,
+      "ref_high_std": 100.0,
+      "flag": ""
+    },
+    {
+      "order": 4,
+      "section": "Haematology",
+      "std_name": "mch",
+      "name_printed": "MCH",
+      "value_printed": "30.4",
+      "unit_printed": "pg",
+      "ref_printed": "27.0 - 33.0",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 30.4,
+      "unit_std": "pg",
+      "ref_low_std": 27.0,
+      "ref_high_std": 33.0,
+      "flag": ""
+    },
+    {
+      "order": 5,
+      "section": "Haematology",
+      "std_name": "mchc",
+      "name_printed": "MCHC",
+      "value_printed": "33.5",
+      "unit_printed": "g/dL",
+      "ref_printed": "32.0 - 36.0",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 33.5,
+      "unit_std": "g/dL",
+      "ref_low_std": 32.0,
+      "ref_high_std": 36.0,
+      "flag": ""
+    },
+    {
+      "order": 6,
+      "section": "Haematology",
+      "std_name": "rdw",
+      "name_printed": "RDW-CV",
+      "value_printed": "11.9",
+      "unit_printed": "%",
+      "ref_printed": "11.5 - 14.5",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 11.9,
+      "unit_std": "%",
+      "ref_low_std": 11.5,
+      "ref_high_std": 14.5,
+      "flag": ""
+    },
+    {
+      "order": 7,
+      "section": "Haematology",
+      "std_name": "wbc",
+      "name_printed": "WBC Count",
+      "value_printed": "5.34",
+      "unit_printed": "x10^3/uL",
+      "ref_printed": "4.00 - 11.00",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 5.34,
+      "unit_std": "10^3/uL",
+      "ref_low_std": 4.0,
+      "ref_high_std": 11.0,
+      "flag": ""
+    },
+    {
+      "order": 8,
+      "section": "Haematology",
+      "std_name": "platelets",
+      "name_printed": "Platelet Count",
+      "value_printed": "239",
+      "unit_printed": "x10^3/uL",
+      "ref_printed": "150 - 450",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 239.0,
+      "unit_std": "10^3/uL",
+      "ref_low_std": 150,
+      "ref_high_std": 450,
+      "flag": ""
+    },
+    {
+      "order": 9,
+      "section": "Differential Leucocyte Count",
+      "std_name": "neutrophils",
+      "name_printed": "Neutrophils",
+      "value_printed": "59",
+      "unit_printed": "%",
+      "ref_printed": "40 - 75",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 59.0,
+      "unit_std": "%",
+      "ref_low_std": 40,
+      "ref_high_std": 75,
+      "flag": ""
+    },
+    {
+      "order": 10,
+      "section": "Differential Leucocyte Count",
+      "std_name": "lymphocytes",
+      "name_printed": "Lymphocytes",
+      "value_printed": "30",
+      "unit_printed": "%",
+      "ref_printed": "20 - 45",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 30.0,
+      "unit_std": "%",
+      "ref_low_std": 20,
+      "ref_high_std": 45,
+      "flag": ""
+    },
+    {
+      "order": 11,
+      "section": "Differential Leucocyte Count",
+      "std_name": "monocytes",
+      "name_printed": "Monocytes",
+      "value_printed": "6",
+      "unit_printed": "%",
+      "ref_printed": "2 - 10",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 6.0,
+      "unit_std": "%",
+      "ref_low_std": 2,
+      "ref_high_std": 10,
+      "flag": ""
+    },
+    {
+      "order": 12,
+      "section": "Differential Leucocyte Count",
+      "std_name": "eosinophils",
+      "name_printed": "Eosinophils",
+      "value_printed": "4",
+      "unit_printed": "%",
+      "ref_printed": "1 - 6",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 4.0,
+      "unit_std": "%",
+      "ref_low_std": 1,
+      "ref_high_std": 6,
+      "flag": ""
+    },
+    {
+      "order": 13,
+      "section": "Differential Leucocyte Count",
+      "std_name": "basophils",
+      "name_printed": "Basophils",
+      "value_printed": "1",
+      "unit_printed": "%",
+      "ref_printed": "0 - 1",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 1.0,
+      "unit_std": "%",
+      "ref_low_std": 0,
+      "ref_high_std": 1,
+      "flag": ""
+    }
+  ],
+  "scan_meta": {
+    "rotation_deg": -0.8,
+    "page_corners": [
+      [
+        12.300000190734863,
+        -8.600000381469727
+      ],
+      [
+        1253.199951171875,
+        8.699999809265137
+      ],
+      [
+        1228.699951171875,
+        1762.5999755859375
+      ],
+      [
+        -12.199999809265137,
+        1745.300048828125
+      ]
+    ]
+  },
+  "photo_meta": {
+    "level": "easy",
+    "curl_px": 3.6,
+    "rotation_deg": -0.04,
+    "jpeg_quality": 91,
+    "page_corners": [
+      [
+        248.3,
+        156.4
+      ],
+      [
+        1502.8,
+        118.9
+      ],
+      [
+        1474.3,
+        1849.7
+      ],
+      [
+        270.3,
+        1896.7
+      ]
+    ],
+    "note": "page_corners = approx. corners of the paper in this photo (order: top-left, top-right, bottom-right, bottom-left)"
+  },
+  "files": {
+    "pdf": "pdf/cbc_001.pdf",
+    "scan": "scan/cbc_001_scan.jpg",
+    "photo": "photo/cbc_001_photo.jpg"
+  },
+  "synthetic": true
+}

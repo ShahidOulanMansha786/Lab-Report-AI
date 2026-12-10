@@ -1,0 +1,262 @@
+{
+  "report_id": "lft_001",
+  "report_type": "lft",
+  "lab_key": "A",
+  "lab_name": "CRESCENT VALLEY DIAGNOSTICS",
+  "layout": "boxed",
+  "generator_scenario": "normal",
+  "patient": {
+    "name": "Maryam Javed",
+    "age": 55,
+    "sex": "F",
+    "mr_no": "MR-485178",
+    "referred_by": "Dr. Maryam Ahmed"
+  },
+  "sample_id": "A60-46160",
+  "collected": "24-Feb-2026 20:20",
+  "reported": "25-Feb-2026 17:46",
+  "title": "LIVER FUNCTION TESTS (LFT)",
+  "specimen": "Serum",
+  "note": "Interpret liver enzymes together with clinical history and imaging where needed.",
+  "tests": [
+    {
+      "order": 0,
+      "section": "",
+      "std_name": "bilirubin_total",
+      "name_printed": "Bilirubin Total",
+      "value_printed": "1.02",
+      "unit_printed": "mg/dL",
+      "ref_printed": "0.10 - 1.20",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 1.02,
+      "unit_std": "mg/dL",
+      "ref_low_std": 0.1,
+      "ref_high_std": 1.2,
+      "flag": ""
+    },
+    {
+      "order": 1,
+      "section": "",
+      "std_name": "bilirubin_direct",
+      "name_printed": "Bilirubin Direct",
+      "value_printed": "0.16",
+      "unit_printed": "mg/dL",
+      "ref_printed": "0.00 - 0.30",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 0.16,
+      "unit_std": "mg/dL",
+      "ref_low_std": 0.0,
+      "ref_high_std": 0.3,
+      "flag": ""
+    },
+    {
+      "order": 2,
+      "section": "",
+      "std_name": "bilirubin_indirect",
+      "name_printed": "Bilirubin Indirect",
+      "value_printed": "0.86",
+      "unit_printed": "mg/dL",
+      "ref_printed": "0.10 - 0.90",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 0.86,
+      "unit_std": "mg/dL",
+      "ref_low_std": 0.1,
+      "ref_high_std": 0.9,
+      "flag": ""
+    },
+    {
+      "order": 3,
+      "section": "",
+      "std_name": "alt",
+      "name_printed": "ALT (SGPT)",
+      "value_printed": "18",
+      "unit_printed": "U/L",
+      "ref_printed": "0 - 40",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 18.0,
+      "unit_std": "U/L",
+      "ref_low_std": 0,
+      "ref_high_std": 40,
+      "flag": ""
+    },
+    {
+      "order": 4,
+      "section": "",
+      "std_name": "ast",
+      "name_printed": "AST (SGOT)",
+      "value_printed": "12",
+      "unit_printed": "U/L",
+      "ref_printed": "0 - 40",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 12.0,
+      "unit_std": "U/L",
+      "ref_low_std": 0,
+      "ref_high_std": 40,
+      "flag": ""
+    },
+    {
+      "order": 5,
+      "section": "",
+      "std_name": "alp",
+      "name_printed": "Alkaline Phosphatase",
+      "value_printed": "75",
+      "unit_printed": "U/L",
+      "ref_printed": "40 - 129",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 75.0,
+      "unit_std": "U/L",
+      "ref_low_std": 40,
+      "ref_high_std": 129,
+      "flag": ""
+    },
+    {
+      "order": 6,
+      "section": "",
+      "std_name": "ggt",
+      "name_printed": "Gamma GT",
+      "value_printed": "54",
+      "unit_printed": "U/L",
+      "ref_printed": "8 - 61",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 54.0,
+      "unit_std": "U/L",
+      "ref_low_std": 8,
+      "ref_high_std": 61,
+      "flag": ""
+    },
+    {
+      "order": 7,
+      "section": "",
+      "std_name": "total_protein",
+      "name_printed": "Total Protein",
+      "value_printed": "6.9",
+      "unit_printed": "g/dL",
+      "ref_printed": "6.4 - 8.3",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 6.9,
+      "unit_std": "g/dL",
+      "ref_low_std": 6.4,
+      "ref_high_std": 8.3,
+      "flag": ""
+    },
+    {
+      "order": 8,
+      "section": "",
+      "std_name": "albumin",
+      "name_printed": "Albumin",
+      "value_printed": "4.6",
+      "unit_printed": "g/dL",
+      "ref_printed": "3.5 - 5.2",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 4.6,
+      "unit_std": "g/dL",
+      "ref_low_std": 3.5,
+      "ref_high_std": 5.2,
+      "flag": ""
+    },
+    {
+      "order": 9,
+      "section": "",
+      "std_name": "globulin",
+      "name_printed": "Globulin",
+      "value_printed": "2.3",
+      "unit_printed": "g/dL",
+      "ref_printed": "2.0 - 3.5",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 2.3,
+      "unit_std": "g/dL",
+      "ref_low_std": 2.0,
+      "ref_high_std": 3.5,
+      "flag": ""
+    },
+    {
+      "order": 10,
+      "section": "",
+      "std_name": "ag_ratio",
+      "name_printed": "A/G Ratio",
+      "value_printed": "1.96",
+      "unit_printed": "ratio",
+      "ref_printed": "1.10 - 2.50",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 1.96,
+      "unit_std": "ratio",
+      "ref_low_std": 1.1,
+      "ref_high_std": 2.5,
+      "flag": ""
+    }
+  ],
+  "scan_meta": {
+    "rotation_deg": -1.12,
+    "page_corners": [
+      [
+        17.200000762939453,
+        -11.899999618530273
+      ],
+      [
+        1258.0,
+        12.300000190734863
+      ],
+      [
+        1223.800048828125,
+        1765.9000244140625
+      ],
+      [
+        -17.0,
+        1741.699951171875
+      ]
+    ]
+  },
+  "photo_meta": {
+    "level": "easy",
+    "curl_px": 3.2,
+    "rotation_deg": -2.24,
+    "jpeg_quality": 93,
+    "page_corners": [
+      [
+        65.5,
+        160.2
+      ],
+      [
+        1360.6,
+        92.8
+      ],
+      [
+        1428.3,
+        1893.2
+      ],
+      [
+        130.6,
+        1951.7
+      ]
+    ],
+    "note": "page_corners = approx. corners of the paper in this photo (order: top-left, top-right, bottom-right, bottom-left)"
+  },
+  "files": {
+    "pdf": "pdf/lft_001.pdf",
+    "scan": "scan/lft_001_scan.jpg",
+    "photo": "photo/lft_001_photo.jpg"
+  },
+  "synthetic": true
+}

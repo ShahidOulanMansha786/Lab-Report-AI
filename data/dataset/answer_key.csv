@@ -1,0 +1,389 @@
+report_id,report_type,lab,order,section,std_name,name_printed,value_printed,unit_printed,ref_printed,result_text,result_positive,index_value,value_std,unit_std,ref_low_std,ref_high_std,flag
+cbc_001,cbc,A,0,Haematology,hemoglobin,Hemoglobin,15.7,g/dL,13.0 - 17.0,,,,15.7,g/dL,13.0,17.0,
+cbc_001,cbc,A,1,Haematology,rbc,RBC Count,5.17,x10^6/uL,4.50 - 5.90,,,,5.17,10^6/uL,4.5,5.9,
+cbc_001,cbc,A,2,Haematology,hct,Hematocrit (HCT),46.9,%,40.0 - 50.0,,,,46.9,%,40.0,50.0,
+cbc_001,cbc,A,3,Haematology,mcv,MCV,90.7,fL,80.0 - 100.0,,,,90.7,fL,80.0,100.0,
+cbc_001,cbc,A,4,Haematology,mch,MCH,30.4,pg,27.0 - 33.0,,,,30.4,pg,27.0,33.0,
+cbc_001,cbc,A,5,Haematology,mchc,MCHC,33.5,g/dL,32.0 - 36.0,,,,33.5,g/dL,32.0,36.0,
+cbc_001,cbc,A,6,Haematology,rdw,RDW-CV,11.9,%,11.5 - 14.5,,,,11.9,%,11.5,14.5,
+cbc_001,cbc,A,7,Haematology,wbc,WBC Count,5.34,x10^3/uL,4.00 - 11.00,,,,5.34,10^3/uL,4.0,11.0,
+cbc_001,cbc,A,8,Haematology,platelets,Platelet Count,239,x10^3/uL,150 - 450,,,,239.0,10^3/uL,150,450,
+cbc_001,cbc,A,9,Differential Leucocyte Count,neutrophils,Neutrophils,59,%,40 - 75,,,,59.0,%,40,75,
+cbc_001,cbc,A,10,Differential Leucocyte Count,lymphocytes,Lymphocytes,30,%,20 - 45,,,,30.0,%,20,45,
+cbc_001,cbc,A,11,Differential Leucocyte Count,monocytes,Monocytes,6,%,2 - 10,,,,6.0,%,2,10,
+cbc_001,cbc,A,12,Differential Leucocyte Count,eosinophils,Eosinophils,4,%,1 - 6,,,,4.0,%,1,6,
+cbc_001,cbc,A,13,Differential Leucocyte Count,basophils,Basophils,1,%,0 - 1,,,,1.0,%,0,1,
+cbc_002,cbc,B,0,Haematology,hemoglobin,Haemoglobin (Hb),10.6,g/dL,M: 13.0-17.0  F: 12.0-15.5,,,,10.6,g/dL,12.0,15.5,L
+cbc_002,cbc,B,1,Haematology,rbc,Total R.B.C.,4.55,million/cmm,M: 4.50-5.90  F: 4.00-5.20,,,,4.55,10^6/uL,4.0,5.2,
+cbc_002,cbc,B,2,Haematology,hct,Packed Cell Volume (PCV),33.0,%,M: 40.0-50.0  F: 36.0-46.0,,,,33.0,%,36.0,46.0,L
+cbc_002,cbc,B,3,Haematology,mcv,Mean Corpuscular Volume,72.5,fL,80.0 - 100.0,,,,72.5,fL,80.0,100.0,L
+cbc_002,cbc,B,4,Haematology,mch,Mean Corpuscular Hb,23.4,pg,27.0 - 33.0,,,,23.4,pg,27.0,33.0,L
+cbc_002,cbc,B,5,Haematology,mchc,Mean Corp. Hb Conc.,32.2,g/dL,32.0 - 36.0,,,,32.2,g/dL,32.0,36.0,
+cbc_002,cbc,B,6,Haematology,rdw,Red Cell Distribution Width,16.9,%,11.5 - 14.5,,,,16.9,%,11.5,14.5,H
+cbc_002,cbc,B,7,Haematology,wbc,Total Leucocyte Count (TLC),"6,401",/cmm,"4,000 - 11,000",,,,6.4,10^3/uL,4.0,11.0,
+cbc_002,cbc,B,8,Haematology,platelets,Platelets,"222,060",/cmm,"150,000 - 450,000",,,,222.0,10^3/uL,150,450,
+cbc_002,cbc,B,9,Differential Leucocyte Count,neutrophils,Polymorphs,50,%,40 - 75,,,,50.0,%,40,75,
+cbc_002,cbc,B,10,Differential Leucocyte Count,lymphocytes,Lymphocytes,38,%,20 - 45,,,,38.0,%,20,45,
+cbc_002,cbc,B,11,Differential Leucocyte Count,monocytes,Monocytes,7,%,2 - 10,,,,7.0,%,2,10,
+cbc_002,cbc,B,12,Differential Leucocyte Count,eosinophils,Eosinophils,4,%,1 - 6,,,,4.0,%,1,6,
+cbc_002,cbc,B,13,Differential Leucocyte Count,basophils,Basophils,1,%,0 - 1,,,,1.0,%,0,1,
+cbc_003,cbc,C,0,Haematology,hemoglobin,HGB,109,g/L,130 – 170,,,,10.9,g/dL,13.0,17.0,L
+cbc_003,cbc,C,1,Haematology,rbc,RBC,3.17,×10¹²/L,4.50 – 5.90,,,,3.17,10^6/uL,4.5,5.9,L
+cbc_003,cbc,C,2,Haematology,hct,HCT,0.36,L/L,0.40 – 0.50,,,,36.2,%,40.0,50.0,L
+cbc_003,cbc,C,3,Haematology,mcv,MCV,114.0,fL,80.0 – 100.0,,,,114.0,fL,80.0,100.0,H
+cbc_003,cbc,C,4,Haematology,mch,MCH,34.4,pg,27.0 – 33.0,,,,34.4,pg,27.0,33.0,H
+cbc_003,cbc,C,5,Haematology,mchc,MCHC,302,g/L,320 – 360,,,,30.2,g/dL,32.0,36.0,L
+cbc_003,cbc,C,6,Haematology,rdw,RDW,16.5,%,11.5 – 14.5,,,,16.5,%,11.5,14.5,H
+cbc_003,cbc,C,7,Haematology,wbc,WBC,7.72,×10⁹/L,4.00 – 11.00,,,,7.72,10^3/uL,4.0,11.0,
+cbc_003,cbc,C,8,Haematology,platelets,PLT,189,×10⁹/L,150 – 450,,,,189.0,10^3/uL,150,450,
+cbc_003,cbc,C,9,Differential Leucocyte Count,neutrophils,NEU%,51,%,40 – 75,,,,51.0,%,40,75,
+cbc_003,cbc,C,10,Differential Leucocyte Count,lymphocytes,LYM%,40,%,20 – 45,,,,40.0,%,20,45,
+cbc_003,cbc,C,11,Differential Leucocyte Count,monocytes,MON%,7,%,2 – 10,,,,7.0,%,2,10,
+cbc_003,cbc,C,12,Differential Leucocyte Count,eosinophils,EOS%,2,%,1 – 6,,,,2.0,%,1,6,
+cbc_003,cbc,C,13,Differential Leucocyte Count,basophils,BAS%,0,%,0 – 1,,,,0.0,%,0,1,
+cbc_004,cbc,D,0,Haematology,hemoglobin,HB,6.2,g/dL,12.0-15.5,,,,6.2,g/dL,12.0,15.5,L
+cbc_004,cbc,D,1,Haematology,rbc,RBC,2.80,10^12/L,4.00-5.20,,,,2.8,10^6/uL,4.0,5.2,L
+cbc_004,cbc,D,2,Haematology,hct,PCV,20.3,%,36.0-46.0,,,,20.3,%,36.0,46.0,L
+cbc_004,cbc,D,3,Haematology,mcv,MCV,72.7,fL,80.0-100.0,,,,72.7,fL,80.0,100.0,L
+cbc_004,cbc,D,4,Haematology,mch,MCH,22.1,pg,27.0-33.0,,,,22.1,pg,27.0,33.0,L
+cbc_004,cbc,D,5,Haematology,mchc,MCHC,30.4,g/dL,32.0-36.0,,,,30.4,g/dL,32.0,36.0,L
+cbc_004,cbc,D,6,Haematology,wbc,TLC,7.1,10^9/L,4.0-11.0,,,,7.09,10^3/uL,4.0,11.0,
+cbc_004,cbc,D,7,Haematology,platelets,PLATELET COUNT,249,10^9/L,150-450,,,,249.0,10^3/uL,150,450,
+cbc_004,cbc,D,8,Differential Leucocyte Count,neutrophils,NEUTROPHILS,50,%,40-75,,,,50.0,%,40,75,
+cbc_004,cbc,D,9,Differential Leucocyte Count,lymphocytes,LYMPHOCYTES,39,%,20-45,,,,39.0,%,20,45,
+cbc_004,cbc,D,10,Differential Leucocyte Count,monocytes,MONOCYTES,7,%,2-10,,,,7.0,%,2,10,
+cbc_004,cbc,D,11,Differential Leucocyte Count,eosinophils,EOSINOPHILS,4,%,1-6,,,,4.0,%,1,6,
+cbc_004,cbc,D,12,Differential Leucocyte Count,basophils,BASOPHILS,0,%,0-1,,,,0.0,%,0,1,
+cbc_005,cbc,A,0,Haematology,hemoglobin,Hemoglobin,14.2,g/dL,12.0 - 15.5,,,,14.2,g/dL,12.0,15.5,
+cbc_005,cbc,A,1,Haematology,rbc,RBC Count,4.61,x10^6/uL,4.00 - 5.20,,,,4.61,10^6/uL,4.0,5.2,
+cbc_005,cbc,A,2,Haematology,hct,Hematocrit (HCT),40.0,%,36.0 - 46.0,,,,40.0,%,36.0,46.0,
+cbc_005,cbc,A,3,Haematology,mcv,MCV,86.7,fL,80.0 - 100.0,,,,86.7,fL,80.0,100.0,
+cbc_005,cbc,A,4,Haematology,mch,MCH,30.7,pg,27.0 - 33.0,,,,30.7,pg,27.0,33.0,
+cbc_005,cbc,A,5,Haematology,mchc,MCHC,35.5,g/dL,32.0 - 36.0,,,,35.5,g/dL,32.0,36.0,
+cbc_005,cbc,A,6,Haematology,rdw,RDW-CV,13.3,%,11.5 - 14.5,,,,13.3,%,11.5,14.5,
+cbc_005,cbc,A,7,Haematology,wbc,WBC Count,5.34,x10^3/uL,4.00 - 11.00,,,,5.34,10^3/uL,4.0,11.0,
+cbc_005,cbc,A,8,Haematology,platelets,Platelet Count,116,x10^3/uL,150 - 450,,,,116.0,10^3/uL,150,450,L
+cbc_005,cbc,A,9,Differential Leucocyte Count,neutrophils,Neutrophils,54,%,40 - 75,,,,54.0,%,40,75,
+cbc_005,cbc,A,10,Differential Leucocyte Count,lymphocytes,Lymphocytes,37,%,20 - 45,,,,37.0,%,20,45,
+cbc_005,cbc,A,11,Differential Leucocyte Count,monocytes,Monocytes,5,%,2 - 10,,,,5.0,%,2,10,
+cbc_005,cbc,A,12,Differential Leucocyte Count,eosinophils,Eosinophils,4,%,1 - 6,,,,4.0,%,1,6,
+cbc_005,cbc,A,13,Differential Leucocyte Count,basophils,Basophils,0,%,0 - 1,,,,0.0,%,0,1,
+cbc_006,cbc,B,0,Haematology,hemoglobin,Haemoglobin (Hb),12.6,g/dL,M: 13.0-17.0  F: 12.0-15.5,,,,12.6,g/dL,12.0,15.5,
+cbc_006,cbc,B,1,Haematology,rbc,Total R.B.C.,4.38,million/cmm,M: 4.50-5.90  F: 4.00-5.20,,,,4.38,10^6/uL,4.0,5.2,
+cbc_006,cbc,B,2,Haematology,hct,Packed Cell Volume (PCV),38.6,%,M: 40.0-50.0  F: 36.0-46.0,,,,38.6,%,36.0,46.0,
+cbc_006,cbc,B,3,Haematology,mcv,Mean Corpuscular Volume,88.2,fL,80.0 - 100.0,,,,88.2,fL,80.0,100.0,
+cbc_006,cbc,B,4,Haematology,mch,Mean Corpuscular Hb,28.7,pg,27.0 - 33.0,,,,28.7,pg,27.0,33.0,
+cbc_006,cbc,B,5,Haematology,mchc,Mean Corp. Hb Conc.,32.5,g/dL,32.0 - 36.0,,,,32.5,g/dL,32.0,36.0,
+cbc_006,cbc,B,6,Haematology,rdw,Red Cell Distribution Width,12.6,%,11.5 - 14.5,,,,12.6,%,11.5,14.5,
+cbc_006,cbc,B,7,Haematology,wbc,Total Leucocyte Count (TLC),"20,493",/cmm,"4,000 - 11,000",,,,20.49,10^3/uL,4.0,11.0,H
+cbc_006,cbc,B,8,Haematology,platelets,Platelets,"272,441",/cmm,"150,000 - 450,000",,,,272.0,10^3/uL,150,450,
+cbc_006,cbc,B,9,Differential Leucocyte Count,neutrophils,Polymorphs,87,%,40 - 75,,,,87.0,%,40,75,H
+cbc_006,cbc,B,10,Differential Leucocyte Count,lymphocytes,Lymphocytes,8,%,20 - 45,,,,8.0,%,20,45,L
+cbc_006,cbc,B,11,Differential Leucocyte Count,monocytes,Monocytes,4,%,2 - 10,,,,4.0,%,2,10,
+cbc_006,cbc,B,12,Differential Leucocyte Count,eosinophils,Eosinophils,1,%,1 - 6,,,,1.0,%,1,6,
+cbc_006,cbc,B,13,Differential Leucocyte Count,basophils,Basophils,0,%,0 - 1,,,,0.0,%,0,1,
+cbc_007,cbc,C,0,Haematology,hemoglobin,HGB,153,g/L,130 – 170,,,,15.3,g/dL,13.0,17.0,
+cbc_007,cbc,C,1,Haematology,rbc,RBC,5.51,×10¹²/L,4.50 – 5.90,,,,5.51,10^6/uL,4.5,5.9,
+cbc_007,cbc,C,2,Haematology,hct,HCT,0.49,L/L,0.40 – 0.50,,,,48.5,%,40.0,50.0,
+cbc_007,cbc,C,3,Haematology,mcv,MCV,88.2,fL,80.0 – 100.0,,,,88.2,fL,80.0,100.0,
+cbc_007,cbc,C,4,Haematology,mch,MCH,27.9,pg,27.0 – 33.0,,,,27.9,pg,27.0,33.0,
+cbc_007,cbc,C,5,Haematology,mchc,MCHC,316,g/L,320 – 360,,,,31.6,g/dL,32.0,36.0,L
+cbc_007,cbc,C,6,Haematology,rdw,RDW,13.8,%,11.5 – 14.5,,,,13.8,%,11.5,14.5,
+cbc_007,cbc,C,7,Haematology,wbc,WBC,2.13,×10⁹/L,4.00 – 11.00,,,,2.13,10^3/uL,4.0,11.0,L
+cbc_007,cbc,C,8,Haematology,platelets,PLT,234,×10⁹/L,150 – 450,,,,234.0,10^3/uL,150,450,
+cbc_007,cbc,C,9,Differential Leucocyte Count,neutrophils,NEU%,62,%,40 – 75,,,,62.0,%,40,75,
+cbc_007,cbc,C,10,Differential Leucocyte Count,lymphocytes,LYM%,27,%,20 – 45,,,,27.0,%,20,45,
+cbc_007,cbc,C,11,Differential Leucocyte Count,monocytes,MON%,5,%,2 – 10,,,,5.0,%,2,10,
+cbc_007,cbc,C,12,Differential Leucocyte Count,eosinophils,EOS%,5,%,1 – 6,,,,5.0,%,1,6,
+cbc_007,cbc,C,13,Differential Leucocyte Count,basophils,BAS%,1,%,0 – 1,,,,1.0,%,0,1,
+cbc_008,cbc,D,0,Haematology,hemoglobin,HB,13.6,g/dL,12.0-15.5,,,,13.6,g/dL,12.0,15.5,
+cbc_008,cbc,D,1,Haematology,rbc,RBC,4.27,10^12/L,4.00-5.20,,,,4.27,10^6/uL,4.0,5.2,
+cbc_008,cbc,D,2,Haematology,hct,PCV,39.6,%,36.0-46.0,,,,39.6,%,36.0,46.0,
+cbc_008,cbc,D,3,Haematology,mcv,MCV,92.8,fL,80.0-100.0,,,,92.8,fL,80.0,100.0,
+cbc_008,cbc,D,4,Haematology,mch,MCH,31.9,pg,27.0-33.0,,,,31.9,pg,27.0,33.0,
+cbc_008,cbc,D,5,Haematology,mchc,MCHC,34.4,g/dL,32.0-36.0,,,,34.4,g/dL,32.0,36.0,
+cbc_008,cbc,D,6,Haematology,wbc,TLC,8.2,10^9/L,4.0-11.0,,,,8.17,10^3/uL,4.0,11.0,
+cbc_008,cbc,D,7,Haematology,platelets,PLATELET COUNT,91,10^9/L,150-450,,,,91.0,10^3/uL,150,450,L
+cbc_008,cbc,D,8,Differential Leucocyte Count,neutrophils,NEUTROPHILS,64,%,40-75,,,,64.0,%,40,75,
+cbc_008,cbc,D,9,Differential Leucocyte Count,lymphocytes,LYMPHOCYTES,27,%,20-45,,,,27.0,%,20,45,
+cbc_008,cbc,D,10,Differential Leucocyte Count,monocytes,MONOCYTES,5,%,2-10,,,,5.0,%,2,10,
+cbc_008,cbc,D,11,Differential Leucocyte Count,eosinophils,EOSINOPHILS,3,%,1-6,,,,3.0,%,1,6,
+cbc_008,cbc,D,12,Differential Leucocyte Count,basophils,BASOPHILS,1,%,0-1,,,,1.0,%,0,1,
+cbc_009,cbc,A,0,Haematology,hemoglobin,Hemoglobin,10.4,g/dL,13.0 - 17.0,,,,10.4,g/dL,13.0,17.0,L
+cbc_009,cbc,A,1,Haematology,rbc,RBC Count,5.19,x10^6/uL,4.50 - 5.90,,,,5.19,10^6/uL,4.5,5.9,
+cbc_009,cbc,A,2,Haematology,hct,Hematocrit (HCT),34.2,%,40.0 - 50.0,,,,34.2,%,40.0,50.0,L
+cbc_009,cbc,A,3,Haematology,mcv,MCV,66.0,fL,80.0 - 100.0,,,,66.0,fL,80.0,100.0,L
+cbc_009,cbc,A,4,Haematology,mch,MCH,20.1,pg,27.0 - 33.0,,,,20.1,pg,27.0,33.0,L
+cbc_009,cbc,A,5,Haematology,mchc,MCHC,30.5,g/dL,32.0 - 36.0,,,,30.5,g/dL,32.0,36.0,L
+cbc_009,cbc,A,6,Haematology,rdw,RDW-CV,17.8,%,11.5 - 14.5,,,,17.8,%,11.5,14.5,H
+cbc_009,cbc,A,7,Haematology,wbc,WBC Count,10.15,x10^3/uL,4.00 - 11.00,,,,10.15,10^3/uL,4.0,11.0,
+cbc_009,cbc,A,8,Haematology,platelets,Platelet Count,298,x10^3/uL,150 - 450,,,,298.0,10^3/uL,150,450,
+cbc_009,cbc,A,9,Differential Leucocyte Count,neutrophils,Neutrophils,52,%,40 - 75,,,,52.0,%,40,75,
+cbc_009,cbc,A,10,Differential Leucocyte Count,lymphocytes,Lymphocytes,39,%,20 - 45,,,,39.0,%,20,45,
+cbc_009,cbc,A,11,Differential Leucocyte Count,monocytes,Monocytes,6,%,2 - 10,,,,6.0,%,2,10,
+cbc_009,cbc,A,12,Differential Leucocyte Count,eosinophils,Eosinophils,2,%,1 - 6,,,,2.0,%,1,6,
+cbc_009,cbc,A,13,Differential Leucocyte Count,basophils,Basophils,1,%,0 - 1,,,,1.0,%,0,1,
+cbc_010,cbc,B,0,Haematology,hemoglobin,Haemoglobin (Hb),13.8,g/dL,M: 13.0-17.0  F: 12.0-15.5,,,,13.8,g/dL,12.0,15.5,
+cbc_010,cbc,B,1,Haematology,rbc,Total R.B.C.,4.41,million/cmm,M: 4.50-5.90  F: 4.00-5.20,,,,4.41,10^6/uL,4.0,5.2,
+cbc_010,cbc,B,2,Haematology,hct,Packed Cell Volume (PCV),40.2,%,M: 40.0-50.0  F: 36.0-46.0,,,,40.2,%,36.0,46.0,
+cbc_010,cbc,B,3,Haematology,mcv,Mean Corpuscular Volume,91.0,fL,80.0 - 100.0,,,,91.0,fL,80.0,100.0,
+cbc_010,cbc,B,4,Haematology,mch,Mean Corpuscular Hb,31.3,pg,27.0 - 33.0,,,,31.3,pg,27.0,33.0,
+cbc_010,cbc,B,5,Haematology,mchc,Mean Corp. Hb Conc.,34.4,g/dL,32.0 - 36.0,,,,34.4,g/dL,32.0,36.0,
+cbc_010,cbc,B,6,Haematology,rdw,Red Cell Distribution Width,12.2,%,11.5 - 14.5,,,,12.2,%,11.5,14.5,
+cbc_010,cbc,B,7,Haematology,wbc,Total Leucocyte Count (TLC),"5,260",/cmm,"4,000 - 11,000",,,,5.26,10^3/uL,4.0,11.0,
+cbc_010,cbc,B,8,Haematology,platelets,Platelets,"384,551",/cmm,"150,000 - 450,000",,,,385.0,10^3/uL,150,450,
+cbc_010,cbc,B,9,Differential Leucocyte Count,neutrophils,Polymorphs,59,%,40 - 75,,,,59.0,%,40,75,
+cbc_010,cbc,B,10,Differential Leucocyte Count,lymphocytes,Lymphocytes,32,%,20 - 45,,,,32.0,%,20,45,
+cbc_010,cbc,B,11,Differential Leucocyte Count,monocytes,Monocytes,4,%,2 - 10,,,,4.0,%,2,10,
+cbc_010,cbc,B,12,Differential Leucocyte Count,eosinophils,Eosinophils,5,%,1 - 6,,,,5.0,%,1,6,
+cbc_010,cbc,B,13,Differential Leucocyte Count,basophils,Basophils,0,%,0 - 1,,,,0.0,%,0,1,
+lft_001,lft,A,0,,bilirubin_total,Bilirubin Total,1.02,mg/dL,0.10 - 1.20,,,,1.02,mg/dL,0.1,1.2,
+lft_001,lft,A,1,,bilirubin_direct,Bilirubin Direct,0.16,mg/dL,0.00 - 0.30,,,,0.16,mg/dL,0.0,0.3,
+lft_001,lft,A,2,,bilirubin_indirect,Bilirubin Indirect,0.86,mg/dL,0.10 - 0.90,,,,0.86,mg/dL,0.1,0.9,
+lft_001,lft,A,3,,alt,ALT (SGPT),18,U/L,0 - 40,,,,18.0,U/L,0,40,
+lft_001,lft,A,4,,ast,AST (SGOT),12,U/L,0 - 40,,,,12.0,U/L,0,40,
+lft_001,lft,A,5,,alp,Alkaline Phosphatase,75,U/L,40 - 129,,,,75.0,U/L,40,129,
+lft_001,lft,A,6,,ggt,Gamma GT,54,U/L,8 - 61,,,,54.0,U/L,8,61,
+lft_001,lft,A,7,,total_protein,Total Protein,6.9,g/dL,6.4 - 8.3,,,,6.9,g/dL,6.4,8.3,
+lft_001,lft,A,8,,albumin,Albumin,4.6,g/dL,3.5 - 5.2,,,,4.6,g/dL,3.5,5.2,
+lft_001,lft,A,9,,globulin,Globulin,2.3,g/dL,2.0 - 3.5,,,,2.3,g/dL,2.0,3.5,
+lft_001,lft,A,10,,ag_ratio,A/G Ratio,1.96,ratio,1.10 - 2.50,,,,1.96,ratio,1.1,2.5,
+lft_002,lft,B,0,,bilirubin_total,Serum Bilirubin (Total),4.03,mg/dL,0.10 - 1.20,,,,4.03,mg/dL,0.1,1.2,H
+lft_002,lft,B,1,,bilirubin_direct,Conjugated Bilirubin,0.71,mg/dL,0.00 - 0.30,,,,0.71,mg/dL,0.0,0.3,H
+lft_002,lft,B,2,,bilirubin_indirect,Unconjugated Bilirubin,3.32,mg/dL,0.10 - 0.90,,,,3.32,mg/dL,0.1,0.9,H
+lft_002,lft,B,3,,alt,S.G.P.T.,510,U/L,0 - 40,,,,510.0,U/L,0,40,H
+lft_002,lft,B,4,,ast,S.G.O.T.,659,U/L,0 - 40,,,,659.0,U/L,0,40,H
+lft_002,lft,B,5,,alp,Alk. Phosphatase,136,U/L,40 - 129,,,,136.0,U/L,40,129,H
+lft_002,lft,B,6,,total_protein,Total Proteins,7.7,g/dL,6.4 - 8.3,,,,7.7,g/dL,6.4,8.3,
+lft_002,lft,B,7,,albumin,Serum Albumin,3.8,g/dL,3.5 - 5.2,,,,3.8,g/dL,3.5,5.2,
+lft_002,lft,B,8,,globulin,Globulin,3.8,g/dL,2.0 - 3.5,,,,3.8,g/dL,2.0,3.5,H
+lft_002,lft,B,9,,ag_ratio,Alb/Glob Ratio,1.01,ratio,1.10 - 2.50,,,,1.01,ratio,1.1,2.5,L
+lft_003,lft,C,0,,bilirubin_total,T. Bilirubin,112,µmol/L,2 – 21,,,,6.54,mg/dL,0.1,1.2,H
+lft_003,lft,C,1,,bilirubin_direct,D. Bilirubin,82,µmol/L,0 – 5,,,,4.81,mg/dL,0.0,0.3,H
+lft_003,lft,C,2,,bilirubin_indirect,I. Bilirubin,30,µmol/L,2 – 15,,,,1.73,mg/dL,0.1,0.9,H
+lft_003,lft,C,3,,alt,ALT,25,U/L,0 – 40,,,,25.0,U/L,0,40,
+lft_003,lft,C,4,,ast,AST,26,U/L,0 – 40,,,,26.0,U/L,0,40,
+lft_003,lft,C,5,,alp,ALP,270,U/L,40 – 129,,,,270.0,U/L,40,129,H
+lft_003,lft,C,6,,ggt,GGT,258,U/L,8 – 61,,,,258.0,U/L,8,61,H
+lft_003,lft,C,7,,total_protein,T. Protein,75,g/L,64 – 83,,,,7.5,g/dL,6.4,8.3,
+lft_003,lft,C,8,,albumin,Albumin,44,g/L,35 – 52,,,,4.4,g/dL,3.5,5.2,
+lft_003,lft,C,9,,globulin,Globulin,31,g/L,20 – 35,,,,3.1,g/dL,2.0,3.5,
+lft_003,lft,C,10,,ag_ratio,A:G,1.43,ratio,1.10 – 2.50,,,,1.43,ratio,1.1,2.5,
+lft_004,lft,D,0,,bilirubin_total,BILIRUBIN TOTAL,2.55,mg/dL,0.10-1.20,,,,2.55,mg/dL,0.1,1.2,H
+lft_004,lft,D,1,,bilirubin_direct,BILIRUBIN DIRECT,0.18,mg/dL,0.00-0.30,,,,0.18,mg/dL,0.0,0.3,
+lft_004,lft,D,2,,alt,SGPT/ALT,10,U/L,0-40,,,,10.0,U/L,0,40,
+lft_004,lft,D,3,,ast,SGOT/AST,34,U/L,0-40,,,,34.0,U/L,0,40,
+lft_004,lft,D,4,,alp,ALK PHOS,82,U/L,40-129,,,,82.0,U/L,40,129,
+lft_004,lft,D,5,,ggt,GGT,42,U/L,8-61,,,,42.0,U/L,8,61,
+lft_004,lft,D,6,,total_protein,TOTAL PROTEIN,8.0,g/dL,6.4-8.3,,,,8.0,g/dL,6.4,8.3,
+lft_004,lft,D,7,,albumin,ALBUMIN,4.2,g/dL,3.5-5.2,,,,4.2,g/dL,3.5,5.2,
+lft_004,lft,D,8,,globulin,GLOBULIN,3.8,g/dL,2.0-3.5,,,,3.8,g/dL,2.0,3.5,H
+lft_005,lft,A,0,,bilirubin_total,Bilirubin Total,0.74,mg/dL,0.10 - 1.20,,,,0.74,mg/dL,0.1,1.2,
+lft_005,lft,A,1,,bilirubin_direct,Bilirubin Direct,0.10,mg/dL,0.00 - 0.30,,,,0.1,mg/dL,0.0,0.3,
+lft_005,lft,A,2,,bilirubin_indirect,Bilirubin Indirect,0.63,mg/dL,0.10 - 0.90,,,,0.63,mg/dL,0.1,0.9,
+lft_005,lft,A,3,,alt,ALT (SGPT),33,U/L,0 - 40,,,,33.0,U/L,0,40,
+lft_005,lft,A,4,,ast,AST (SGOT),14,U/L,0 - 40,,,,14.0,U/L,0,40,
+lft_005,lft,A,5,,alp,Alkaline Phosphatase,95,U/L,40 - 129,,,,95.0,U/L,40,129,
+lft_005,lft,A,6,,ggt,Gamma GT,41,U/L,8 - 61,,,,41.0,U/L,8,61,
+lft_005,lft,A,7,,total_protein,Total Protein,5.8,g/dL,6.4 - 8.3,,,,5.8,g/dL,6.4,8.3,L
+lft_005,lft,A,8,,albumin,Albumin,2.3,g/dL,3.5 - 5.2,,,,2.3,g/dL,3.5,5.2,L
+lft_005,lft,A,9,,globulin,Globulin,3.5,g/dL,2.0 - 3.5,,,,3.5,g/dL,2.0,3.5,
+lft_005,lft,A,10,,ag_ratio,A/G Ratio,0.65,ratio,1.10 - 2.50,,,,0.65,ratio,1.1,2.5,L
+lft_006,lft,B,0,,bilirubin_total,Serum Bilirubin (Total),0.71,mg/dL,0.10 - 1.20,,,,0.71,mg/dL,0.1,1.2,
+lft_006,lft,B,1,,bilirubin_direct,Conjugated Bilirubin,0.10,mg/dL,0.00 - 0.30,,,,0.1,mg/dL,0.0,0.3,
+lft_006,lft,B,2,,bilirubin_indirect,Unconjugated Bilirubin,0.61,mg/dL,0.10 - 0.90,,,,0.61,mg/dL,0.1,0.9,
+lft_006,lft,B,3,,alt,S.G.P.T.,68,U/L,0 - 40,,,,68.0,U/L,0,40,H
+lft_006,lft,B,4,,ast,S.G.O.T.,93,U/L,0 - 40,,,,93.0,U/L,0,40,H
+lft_006,lft,B,5,,alp,Alk. Phosphatase,87,U/L,40 - 129,,,,87.0,U/L,40,129,
+lft_006,lft,B,6,,total_protein,Total Proteins,7.4,g/dL,6.4 - 8.3,,,,7.4,g/dL,6.4,8.3,
+lft_006,lft,B,7,,albumin,Serum Albumin,4.6,g/dL,3.5 - 5.2,,,,4.6,g/dL,3.5,5.2,
+lft_006,lft,B,8,,globulin,Globulin,2.8,g/dL,2.0 - 3.5,,,,2.8,g/dL,2.0,3.5,
+lft_006,lft,B,9,,ag_ratio,Alb/Glob Ratio,1.62,ratio,1.10 - 2.50,,,,1.62,ratio,1.1,2.5,
+lft_007,lft,C,0,,bilirubin_total,T. Bilirubin,10,µmol/L,2 – 21,,,,0.6,mg/dL,0.1,1.2,
+lft_007,lft,C,1,,bilirubin_direct,D. Bilirubin,1,µmol/L,0 – 5,,,,0.08,mg/dL,0.0,0.3,
+lft_007,lft,C,2,,bilirubin_indirect,I. Bilirubin,9,µmol/L,2 – 15,,,,0.52,mg/dL,0.1,0.9,
+lft_007,lft,C,3,,alt,ALT,69,U/L,0 – 40,,,,69.0,U/L,0,40,H
+lft_007,lft,C,4,,ast,AST,92,U/L,0 – 40,,,,92.0,U/L,0,40,H
+lft_007,lft,C,5,,alp,ALP,53,U/L,40 – 129,,,,53.0,U/L,40,129,
+lft_007,lft,C,6,,ggt,GGT,21,U/L,8 – 61,,,,21.0,U/L,8,61,
+lft_007,lft,C,7,,total_protein,T. Protein,76,g/L,64 – 83,,,,7.6,g/dL,6.4,8.3,
+lft_007,lft,C,8,,albumin,Albumin,40,g/L,35 – 52,,,,4.0,g/dL,3.5,5.2,
+lft_007,lft,C,9,,globulin,Globulin,36,g/L,20 – 35,,,,3.6,g/dL,2.0,3.5,H
+lft_007,lft,C,10,,ag_ratio,A:G,1.13,ratio,1.10 – 2.50,,,,1.13,ratio,1.1,2.5,
+lft_008,lft,D,0,,bilirubin_total,BILIRUBIN TOTAL,1.01,mg/dL,0.10-1.20,,,,1.01,mg/dL,0.1,1.2,
+lft_008,lft,D,1,,bilirubin_direct,BILIRUBIN DIRECT,0.15,mg/dL,0.00-0.30,,,,0.15,mg/dL,0.0,0.3,
+lft_008,lft,D,2,,alt,SGPT/ALT,13,U/L,0-40,,,,13.0,U/L,0,40,
+lft_008,lft,D,3,,ast,SGOT/AST,7,U/L,0-40,,,,7.0,U/L,0,40,
+lft_008,lft,D,4,,alp,ALK PHOS,64,U/L,40-129,,,,64.0,U/L,40,129,
+lft_008,lft,D,5,,ggt,GGT,53,U/L,8-61,,,,53.0,U/L,8,61,
+lft_008,lft,D,6,,total_protein,TOTAL PROTEIN,5.6,g/dL,6.4-8.3,,,,5.6,g/dL,6.4,8.3,L
+lft_008,lft,D,7,,albumin,ALBUMIN,3.1,g/dL,3.5-5.2,,,,3.1,g/dL,3.5,5.2,L
+lft_008,lft,D,8,,globulin,GLOBULIN,2.5,g/dL,2.0-3.5,,,,2.5,g/dL,2.0,3.5,
+lft_009,lft,A,0,,bilirubin_total,Bilirubin Total,1.04,mg/dL,0.10 - 1.20,,,,1.04,mg/dL,0.1,1.2,
+lft_009,lft,A,1,,bilirubin_direct,Bilirubin Direct,0.15,mg/dL,0.00 - 0.30,,,,0.15,mg/dL,0.0,0.3,
+lft_009,lft,A,2,,bilirubin_indirect,Bilirubin Indirect,0.89,mg/dL,0.10 - 0.90,,,,0.89,mg/dL,0.1,0.9,
+lft_009,lft,A,3,,alt,ALT (SGPT),20,U/L,0 - 40,,,,20.0,U/L,0,40,
+lft_009,lft,A,4,,ast,AST (SGOT),32,U/L,0 - 40,,,,32.0,U/L,0,40,
+lft_009,lft,A,5,,alp,Alkaline Phosphatase,95,U/L,40 - 129,,,,95.0,U/L,40,129,
+lft_009,lft,A,6,,ggt,Gamma GT,33,U/L,8 - 61,,,,33.0,U/L,8,61,
+lft_009,lft,A,7,,total_protein,Total Protein,5.1,g/dL,6.4 - 8.3,,,,5.1,g/dL,6.4,8.3,L
+lft_009,lft,A,8,,albumin,Albumin,2.6,g/dL,3.5 - 5.2,,,,2.6,g/dL,3.5,5.2,L
+lft_009,lft,A,9,,globulin,Globulin,2.5,g/dL,2.0 - 3.5,,,,2.5,g/dL,2.0,3.5,
+lft_009,lft,A,10,,ag_ratio,A/G Ratio,1.02,ratio,1.10 - 2.50,,,,1.02,ratio,1.1,2.5,L
+lft_010,lft,B,0,,bilirubin_total,Serum Bilirubin (Total),0.49,mg/dL,0.10 - 1.20,,,,0.49,mg/dL,0.1,1.2,
+lft_010,lft,B,1,,bilirubin_direct,Conjugated Bilirubin,0.12,mg/dL,0.00 - 0.30,,,,0.12,mg/dL,0.0,0.3,
+lft_010,lft,B,2,,bilirubin_indirect,Unconjugated Bilirubin,0.37,mg/dL,0.10 - 0.90,,,,0.37,mg/dL,0.1,0.9,
+lft_010,lft,B,3,,alt,S.G.P.T.,23,U/L,0 - 40,,,,23.0,U/L,0,40,
+lft_010,lft,B,4,,ast,S.G.O.T.,13,U/L,0 - 40,,,,13.0,U/L,0,40,
+lft_010,lft,B,5,,alp,Alk. Phosphatase,95,U/L,40 - 129,,,,95.0,U/L,40,129,
+lft_010,lft,B,6,,total_protein,Total Proteins,5.8,g/dL,6.4 - 8.3,,,,5.8,g/dL,6.4,8.3,L
+lft_010,lft,B,7,,albumin,Serum Albumin,3.1,g/dL,3.5 - 5.2,,,,3.1,g/dL,3.5,5.2,L
+lft_010,lft,B,8,,globulin,Globulin,2.7,g/dL,2.0 - 3.5,,,,2.7,g/dL,2.0,3.5,
+lft_010,lft,B,9,,ag_ratio,Alb/Glob Ratio,1.15,ratio,1.10 - 2.50,,,,1.15,ratio,1.1,2.5,
+rft_001,rft,A,0,Kidney Profile,urea,Blood Urea,25,mg/dL,15 - 45,,,,25.0,mg/dL,15,45,
+rft_001,rft,A,1,Kidney Profile,creatinine,Serum Creatinine,0.87,mg/dL,0.60 - 1.10,,,,0.87,mg/dL,0.6,1.1,
+rft_001,rft,A,2,Kidney Profile,uric_acid,Uric Acid,3.1,mg/dL,2.4 - 6.0,,,,3.1,mg/dL,2.4,6.0,
+rft_001,rft,A,3,Kidney Profile,egfr,eGFR (CKD-EPI 2021),74,mL/min/1.73m2,> 60,,,,74.0,mL/min/1.73m2,60,,
+rft_001,rft,A,4,Electrolytes,sodium,Sodium (Na+),142,mmol/L,135 - 145,,,,142.0,mmol/L,135,145,
+rft_001,rft,A,5,Electrolytes,potassium,Potassium (K+),4.0,mmol/L,3.5 - 5.1,,,,4.0,mmol/L,3.5,5.1,
+rft_001,rft,A,6,Electrolytes,chloride,Chloride (Cl-),99,mmol/L,98 - 107,,,,99.0,mmol/L,98,107,
+rft_002,rft,B,0,Kidney Profile,urea,Urea,110,mg/dL,15 - 45,,,,110.0,mg/dL,15,45,H
+rft_002,rft,B,1,Kidney Profile,creatinine,Creatinine,2.29,mg/dL,M: 0.70-1.30  F: 0.60-1.10,,,,2.29,mg/dL,0.6,1.1,H
+rft_002,rft,B,2,Kidney Profile,uric_acid,Serum Uric Acid,7.3,mg/dL,M: 3.4-7.0  F: 2.4-6.0,,,,7.3,mg/dL,2.4,6.0,H
+rft_002,rft,B,3,Kidney Profile,egfr,eGFR,22,mL/min/1.73m2,> 60,,,,22.0,mL/min/1.73m2,60,,L
+rft_002,rft,B,4,Electrolytes,sodium,Serum Sodium,138,mmol/L,135 - 145,,,,138.0,mmol/L,135,145,
+rft_002,rft,B,5,Electrolytes,potassium,Serum Potassium,5.5,mmol/L,3.5 - 5.1,,,,5.5,mmol/L,3.5,5.1,H
+rft_002,rft,B,6,Electrolytes,chloride,Serum Chloride,104,mmol/L,98 - 107,,,,104.0,mmol/L,98,107,
+rft_003,rft,C,0,Kidney Profile,urea,Urea,6.0,mmol/L,2.5 – 7.5,,,,36.0,mg/dL,15,45,
+rft_003,rft,C,1,Kidney Profile,creatinine,Creatinine,72,µmol/L,53 – 97,,,,0.82,mg/dL,0.6,1.1,
+rft_003,rft,C,2,Kidney Profile,uric_acid,Urate,293,µmol/L,143 – 357,,,,4.9,mg/dL,2.4,6.0,
+rft_003,rft,C,3,Kidney Profile,egfr,eGFR,81,mL/min/1.73m2,> 60,,,,81.0,mL/min/1.73m2,60,,
+rft_003,rft,C,4,Electrolytes,sodium,Na,144,mmol/L,135 – 145,,,,144.0,mmol/L,135,145,
+rft_003,rft,C,5,Electrolytes,potassium,K,6.4,mmol/L,3.5 – 5.1,,,,6.4,mmol/L,3.5,5.1,H
+rft_003,rft,C,6,Electrolytes,chloride,Cl,102,mmol/L,98 – 107,,,,102.0,mmol/L,98,107,
+rft_004,rft,D,0,Kidney Profile,bun,BUN,17.1,mg/dL,7.0-21.0,,,,17.1,mg/dL,7.0,21.0,
+rft_004,rft,D,1,Kidney Profile,creatinine,CREATININE,0.92,mg/dL,0.60-1.10,,,,0.92,mg/dL,0.6,1.1,
+rft_004,rft,D,2,Kidney Profile,uric_acid,URIC ACID,3.7,mg/dL,2.4-6.0,,,,3.7,mg/dL,2.4,6.0,
+rft_004,rft,D,3,Kidney Profile,egfr,EGFR,91,mL/min/1.73m2,> 60,,,,91.0,mL/min/1.73m2,60,,
+rft_004,rft,D,4,Electrolytes,sodium,SODIUM,139,mmol/L,135-145,,,,139.0,mmol/L,135,145,
+rft_004,rft,D,5,Electrolytes,potassium,POTASSIUM,2.6,mmol/L,3.5-5.1,,,,2.6,mmol/L,3.5,5.1,L
+rft_004,rft,D,6,Electrolytes,chloride,CHLORIDE,102,mmol/L,98-107,,,,102.0,mmol/L,98,107,
+rft_005,rft,A,0,Kidney Profile,urea,Blood Urea,40,mg/dL,15 - 45,,,,40.0,mg/dL,15,45,
+rft_005,rft,A,1,Kidney Profile,creatinine,Serum Creatinine,0.97,mg/dL,0.70 - 1.30,,,,0.97,mg/dL,0.7,1.3,
+rft_005,rft,A,2,Kidney Profile,uric_acid,Uric Acid,4.3,mg/dL,3.4 - 7.0,,,,4.3,mg/dL,3.4,7.0,
+rft_005,rft,A,3,Kidney Profile,egfr,eGFR (CKD-EPI 2021),95,mL/min/1.73m2,> 60,,,,95.0,mL/min/1.73m2,60,,
+rft_005,rft,A,4,Electrolytes,sodium,Sodium (Na+),132,mmol/L,135 - 145,,,,132.0,mmol/L,135,145,L
+rft_005,rft,A,5,Electrolytes,potassium,Potassium (K+),4.3,mmol/L,3.5 - 5.1,,,,4.3,mmol/L,3.5,5.1,
+rft_005,rft,A,6,Electrolytes,chloride,Chloride (Cl-),101,mmol/L,98 - 107,,,,101.0,mmol/L,98,107,
+rft_006,rft,B,0,Kidney Profile,urea,Urea,25,mg/dL,15 - 45,,,,25.0,mg/dL,15,45,
+rft_006,rft,B,1,Kidney Profile,creatinine,Creatinine,0.90,mg/dL,M: 0.70-1.30  F: 0.60-1.10,,,,0.9,mg/dL,0.7,1.3,
+rft_006,rft,B,2,Kidney Profile,uric_acid,Serum Uric Acid,10.3,mg/dL,M: 3.4-7.0  F: 2.4-6.0,,,,10.3,mg/dL,3.4,7.0,H
+rft_006,rft,B,3,Kidney Profile,egfr,eGFR,114,mL/min/1.73m2,> 60,,,,114.0,mL/min/1.73m2,60,,
+rft_006,rft,B,4,Electrolytes,sodium,Serum Sodium,139,mmol/L,135 - 145,,,,139.0,mmol/L,135,145,
+rft_006,rft,B,5,Electrolytes,potassium,Serum Potassium,4.8,mmol/L,3.5 - 5.1,,,,4.8,mmol/L,3.5,5.1,
+rft_006,rft,B,6,Electrolytes,chloride,Serum Chloride,104,mmol/L,98 - 107,,,,104.0,mmol/L,98,107,
+rft_007,rft,C,0,Kidney Profile,urea,Urea,4.4,mmol/L,2.5 – 7.5,,,,26.0,mg/dL,15,45,
+rft_007,rft,C,1,Kidney Profile,creatinine,Creatinine,88,µmol/L,62 – 115,,,,1.0,mg/dL,0.7,1.3,
+rft_007,rft,C,2,Kidney Profile,uric_acid,Urate,232,µmol/L,202 – 416,,,,3.9,mg/dL,3.4,7.0,
+rft_007,rft,C,3,Kidney Profile,egfr,eGFR,94,mL/min/1.73m2,> 60,,,,94.0,mL/min/1.73m2,60,,
+rft_007,rft,C,4,Electrolytes,sodium,Na,120,mmol/L,135 – 145,,,,120.0,mmol/L,135,145,L
+rft_007,rft,C,5,Electrolytes,potassium,K,4.2,mmol/L,3.5 – 5.1,,,,4.2,mmol/L,3.5,5.1,
+rft_007,rft,C,6,Electrolytes,chloride,Cl,106,mmol/L,98 – 107,,,,106.0,mmol/L,98,107,
+rft_008,rft,D,0,Kidney Profile,bun,BUN,15.2,mg/dL,7.0-21.0,,,,15.2,mg/dL,7.0,21.0,
+rft_008,rft,D,1,Kidney Profile,creatinine,CREATININE,0.91,mg/dL,0.70-1.30,,,,0.91,mg/dL,0.7,1.3,
+rft_008,rft,D,2,Kidney Profile,uric_acid,URIC ACID,4.1,mg/dL,3.4-7.0,,,,4.1,mg/dL,3.4,7.0,
+rft_008,rft,D,3,Kidney Profile,egfr,EGFR,110,mL/min/1.73m2,> 60,,,,110.0,mL/min/1.73m2,60,,
+rft_008,rft,D,4,Electrolytes,sodium,SODIUM,137,mmol/L,135-145,,,,137.0,mmol/L,135,145,
+rft_008,rft,D,5,Electrolytes,potassium,POTASSIUM,2.6,mmol/L,3.5-5.1,,,,2.6,mmol/L,3.5,5.1,L
+rft_008,rft,D,6,Electrolytes,chloride,CHLORIDE,101,mmol/L,98-107,,,,101.0,mmol/L,98,107,
+rft_009,rft,A,0,Kidney Profile,urea,Blood Urea,27,mg/dL,15 - 45,,,,27.0,mg/dL,15,45,
+rft_009,rft,A,1,Kidney Profile,creatinine,Serum Creatinine,0.90,mg/dL,0.60 - 1.10,,,,0.9,mg/dL,0.6,1.1,
+rft_009,rft,A,2,Kidney Profile,uric_acid,Uric Acid,7.9,mg/dL,2.4 - 6.0,,,,7.9,mg/dL,2.4,6.0,H
+rft_009,rft,A,3,Kidney Profile,egfr,eGFR (CKD-EPI 2021),68,mL/min/1.73m2,> 60,,,,68.0,mL/min/1.73m2,60,,
+rft_009,rft,A,4,Electrolytes,sodium,Sodium (Na+),142,mmol/L,135 - 145,,,,142.0,mmol/L,135,145,
+rft_009,rft,A,5,Electrolytes,potassium,Potassium (K+),4.6,mmol/L,3.5 - 5.1,,,,4.6,mmol/L,3.5,5.1,
+rft_009,rft,A,6,Electrolytes,chloride,Chloride (Cl-),102,mmol/L,98 - 107,,,,102.0,mmol/L,98,107,
+rft_010,rft,B,0,Kidney Profile,urea,Urea,32,mg/dL,15 - 45,,,,32.0,mg/dL,15,45,
+rft_010,rft,B,1,Kidney Profile,creatinine,Creatinine,0.75,mg/dL,M: 0.70-1.30  F: 0.60-1.10,,,,0.75,mg/dL,0.6,1.1,
+rft_010,rft,B,2,Kidney Profile,uric_acid,Serum Uric Acid,4.8,mg/dL,M: 3.4-7.0  F: 2.4-6.0,,,,4.8,mg/dL,2.4,6.0,
+rft_010,rft,B,3,Kidney Profile,egfr,eGFR,102,mL/min/1.73m2,> 60,,,,102.0,mL/min/1.73m2,60,,
+rft_010,rft,B,4,Electrolytes,sodium,Serum Sodium,138,mmol/L,135 - 145,,,,138.0,mmol/L,135,145,
+rft_010,rft,B,5,Electrolytes,potassium,Serum Potassium,4.8,mmol/L,3.5 - 5.1,,,,4.8,mmol/L,3.5,5.1,
+rft_010,rft,B,6,Electrolytes,chloride,Serum Chloride,99,mmol/L,98 - 107,,,,99.0,mmol/L,98,107,
+sugar_001,sugar,A,0,,glucose_random,Glucose Random,121,mg/dL,< 140,,,,121.0,mg/dL,,140,
+sugar_001,sugar,A,1,,hba1c,HbA1c,5.1,%,4.0 - 5.6,,,,5.1,%,4.0,5.6,
+sugar_002,sugar,B,0,,glucose_random,Blood Sugar Random (BSR),197,mg/dL,< 140,,,,197.0,mg/dL,,140,H
+sugar_002,sugar,B,1,,hba1c,Glycated Haemoglobin (HbA1c),5.8,%,4.0 - 5.6,,,,5.8,%,4.0,5.6,H
+sugar_003,sugar,C,0,,hba1c,HbA1c,9.7,%,4.0 – 5.6,,,,9.7,%,4.0,5.6,H
+sugar_004,sugar,D,0,,hba1c,HBA1C,5.4,%,4.0-5.6,,,,5.4,%,4.0,5.6,
+sugar_005,sugar,A,0,,glucose_random,Glucose Random,105,mg/dL,< 140,,,,105.0,mg/dL,,140,
+sugar_005,sugar,A,1,,hba1c,HbA1c,5.1,%,4.0 - 5.6,,,,5.1,%,4.0,5.6,
+sugar_006,sugar,B,0,,glucose_random,Blood Sugar Random (BSR),189,mg/dL,< 140,,,,189.0,mg/dL,,140,H
+sugar_007,sugar,C,0,,glucose_random,RPG,10.8,mmol/L,< 7.8,,,,194.0,mg/dL,,140,H
+sugar_007,sugar,C,1,,hba1c,HbA1c,6.2,%,4.0 – 5.6,,,,6.2,%,4.0,5.6,H
+sugar_008,sugar,D,0,,glucose_fasting,FASTING SUGAR,98,mg/dL,70-99,,,,98.0,mg/dL,70,99,
+sugar_008,sugar,D,1,,glucose_random,RANDOM SUGAR,102,mg/dL,< 140,,,,102.0,mg/dL,,140,
+sugar_008,sugar,D,2,,hba1c,HBA1C,5.5,%,4.0-5.6,,,,5.5,%,4.0,5.6,
+sugar_009,sugar,A,0,,glucose_fasting,Glucose Fasting,66,mg/dL,70 - 99,,,,66.0,mg/dL,70,99,L
+sugar_009,sugar,A,1,,hba1c,HbA1c,4.6,%,4.0 - 5.6,,,,4.6,%,4.0,5.6,
+sugar_010,sugar,B,0,,hba1c,Glycated Haemoglobin (HbA1c),5.0,%,4.0 - 5.6,,,,5.0,%,4.0,5.6,
+dengue_001,dengue,A,0,Serology,dengue_ns1,Dengue NS1 Antigen (ELISA),Negative (0.54),Index,Neg < 0.90; Pos > 1.10,Negative,False,0.54,,,,,
+dengue_001,dengue,A,1,Serology,dengue_igm,Dengue IgM Antibody (ELISA),Negative (0.16),Index,Neg < 0.90; Pos > 1.10,Negative,False,0.16,,,,,
+dengue_001,dengue,A,2,Serology,dengue_igg,Dengue IgG Antibody (ELISA),Negative (0.42),Index,Neg < 0.90; Pos > 1.10,Negative,False,0.42,,,,,
+dengue_001,dengue,A,3,Haematology,platelets,Platelet Count,360,x10^3/uL,150 - 450,,,,360.0,10^3/uL,150,450,
+dengue_001,dengue,A,4,Haematology,hct,Hematocrit (HCT),49.4,%,40.0 - 50.0,,,,49.4,%,40.0,50.0,
+dengue_001,dengue,A,5,Haematology,wbc,WBC Count,9.71,x10^3/uL,4.00 - 11.00,,,,9.71,10^3/uL,4.0,11.0,
+dengue_002,dengue,B,0,Serology,dengue_ns1,Dengue NS1 Ag (ICT),Reactive,,Non-Reactive,Reactive,True,,,,,,H
+dengue_002,dengue,B,1,Serology,dengue_igm,Dengue IgM (ICT),Non-Reactive,,Non-Reactive,Non-Reactive,False,,,,,,
+dengue_002,dengue,B,2,Serology,dengue_igg,Dengue IgG (ICT),Non-Reactive,,Non-Reactive,Non-Reactive,False,,,,,,
+dengue_002,dengue,B,3,Haematology,platelets,Platelets,"136,745",/cmm,"150,000 - 450,000",,,,137.0,10^3/uL,150,450,L
+dengue_002,dengue,B,4,Haematology,hct,Packed Cell Volume (PCV),36.5,%,M: 40.0-50.0  F: 36.0-46.0,,,,36.5,%,36.0,46.0,
+dengue_002,dengue,B,5,Haematology,wbc,Total Leucocyte Count (TLC),"3,457",/cmm,"4,000 - 11,000",,,,3.46,10^3/uL,4.0,11.0,L
+dengue_003,dengue,C,0,Serology,dengue_ns1,DENV NS1 Ag,Positive (7.29),Index,Neg < 0.90; Pos > 1.10,Positive,True,7.29,,,,,H
+dengue_003,dengue,C,1,Serology,dengue_igm,DENV IgM,Positive (2.10),Index,Neg < 0.90; Pos > 1.10,Positive,True,2.1,,,,,H
+dengue_003,dengue,C,2,Serology,dengue_igg,DENV IgG,Negative (0.51),Index,Neg < 0.90; Pos > 1.10,Negative,False,0.51,,,,,
+dengue_003,dengue,C,3,Haematology,platelets,PLT,38,×10⁹/L,150 – 450,,,,38.0,10^3/uL,150,450,L
+dengue_003,dengue,C,4,Haematology,hct,HCT,0.52,L/L,0.40 – 0.50,,,,51.8,%,40.0,50.0,H
+dengue_003,dengue,C,5,Haematology,wbc,WBC,3.13,×10⁹/L,4.00 – 11.00,,,,3.13,10^3/uL,4.0,11.0,L
+dengue_004,dengue,D,0,Serology,dengue_ns1,DENGUE NS1 ANTIGEN,POSITIVE,,NEGATIVE,Positive,True,,,,,,H
+dengue_004,dengue,D,1,Serology,dengue_igm,DENGUE IGM,POSITIVE,,NEGATIVE,Positive,True,,,,,,H
+dengue_004,dengue,D,2,Serology,dengue_igg,DENGUE IGG,POSITIVE,,NEGATIVE,Positive,True,,,,,,H
+dengue_004,dengue,D,3,Haematology,platelets,PLATELET COUNT,16,10^9/L,150-450,,,,16.0,10^3/uL,150,450,L
+dengue_004,dengue,D,4,Haematology,hct,PCV,53.5,%,40.0-50.0,,,,53.5,%,40.0,50.0,H
+dengue_004,dengue,D,5,Haematology,wbc,TLC,2.6,10^9/L,4.0-11.0,,,,2.56,10^3/uL,4.0,11.0,L
+dengue_005,dengue,A,0,Serology,dengue_ns1,Dengue NS1 Antigen (ELISA),Negative (0.37),Index,Neg < 0.90; Pos > 1.10,Negative,False,0.37,,,,,
+dengue_005,dengue,A,1,Serology,dengue_igm,Dengue IgM Antibody (ELISA),Negative (0.15),Index,Neg < 0.90; Pos > 1.10,Negative,False,0.15,,,,,
+dengue_005,dengue,A,2,Serology,dengue_igg,Dengue IgG Antibody (ELISA),Positive (5.41),Index,Neg < 0.90; Pos > 1.10,Positive,True,5.41,,,,,H
+dengue_005,dengue,A,3,Haematology,platelets,Platelet Count,324,x10^3/uL,150 - 450,,,,324.0,10^3/uL,150,450,
+dengue_005,dengue,A,4,Haematology,hct,Hematocrit (HCT),35.3,%,36.0 - 46.0,,,,35.3,%,36.0,46.0,L
+dengue_005,dengue,A,5,Haematology,wbc,WBC Count,9.24,x10^3/uL,4.00 - 11.00,,,,9.24,10^3/uL,4.0,11.0,
+dengue_006,dengue,B,0,Serology,dengue_ns1,Dengue NS1 Ag (ICT),Reactive,,Non-Reactive,Reactive,True,,,,,,H
+dengue_006,dengue,B,1,Serology,dengue_igm,Dengue IgM (ICT),Reactive,,Non-Reactive,Reactive,True,,,,,,H
+dengue_006,dengue,B,2,Serology,dengue_igg,Dengue IgG (ICT),Reactive,,Non-Reactive,Reactive,True,,,,,,H
+dengue_006,dengue,B,3,Haematology,platelets,Platelets,"79,138",/cmm,"150,000 - 450,000",,,,79.0,10^3/uL,150,450,L
+dengue_006,dengue,B,4,Haematology,hct,Packed Cell Volume (PCV),39.5,%,M: 40.0-50.0  F: 36.0-46.0,,,,39.5,%,40.0,50.0,L
+dengue_006,dengue,B,5,Haematology,wbc,Total Leucocyte Count (TLC),"3,507",/cmm,"4,000 - 11,000",,,,3.51,10^3/uL,4.0,11.0,L
+dengue_007,dengue,C,0,Serology,dengue_ns1,DENV NS1 Ag,Positive (8.46),Index,Neg < 0.90; Pos > 1.10,Positive,True,8.46,,,,,H
+dengue_007,dengue,C,1,Serology,dengue_igm,DENV IgM,Negative (0.36),Index,Neg < 0.90; Pos > 1.10,Negative,False,0.36,,,,,
+dengue_007,dengue,C,2,Serology,dengue_igg,DENV IgG,Negative (0.64),Index,Neg < 0.90; Pos > 1.10,Negative,False,0.64,,,,,
+dengue_007,dengue,C,3,Haematology,platelets,PLT,123,×10⁹/L,150 – 450,,,,123.0,10^3/uL,150,450,L
+dengue_007,dengue,C,4,Haematology,hct,HCT,0.39,L/L,0.40 – 0.50,,,,39.1,%,40.0,50.0,L
+dengue_007,dengue,C,5,Haematology,wbc,WBC,4.30,×10⁹/L,4.00 – 11.00,,,,4.3,10^3/uL,4.0,11.0,
+dengue_008,dengue,D,0,Serology,dengue_ns1,DENGUE NS1 ANTIGEN,NEGATIVE,,NEGATIVE,Negative,False,,,,,,
+dengue_008,dengue,D,1,Serology,dengue_igm,DENGUE IGM,NEGATIVE,,NEGATIVE,Negative,False,,,,,,
+dengue_008,dengue,D,2,Serology,dengue_igg,DENGUE IGG,NEGATIVE,,NEGATIVE,Negative,False,,,,,,
+dengue_008,dengue,D,3,Haematology,platelets,PLATELET COUNT,357,10^9/L,150-450,,,,357.0,10^3/uL,150,450,
+dengue_008,dengue,D,4,Haematology,hct,PCV,42.6,%,40.0-50.0,,,,42.6,%,40.0,50.0,
+dengue_008,dengue,D,5,Haematology,wbc,TLC,9.8,10^9/L,4.0-11.0,,,,9.83,10^3/uL,4.0,11.0,
+dengue_009,dengue,A,0,Serology,dengue_ns1,Dengue NS1 Antigen (ELISA),Positive (7.89),Index,Neg < 0.90; Pos > 1.10,Positive,True,7.89,,,,,H
+dengue_009,dengue,A,1,Serology,dengue_igm,Dengue IgM Antibody (ELISA),Positive (5.93),Index,Neg < 0.90; Pos > 1.10,Positive,True,5.93,,,,,H
+dengue_009,dengue,A,2,Serology,dengue_igg,Dengue IgG Antibody (ELISA),Positive (3.09),Index,Neg < 0.90; Pos > 1.10,Positive,True,3.09,,,,,H
+dengue_009,dengue,A,3,Haematology,platelets,Platelet Count,12,x10^3/uL,150 - 450,,,,12.0,10^3/uL,150,450,L
+dengue_009,dengue,A,4,Haematology,hct,Hematocrit (HCT),49.1,%,36.0 - 46.0,,,,49.1,%,36.0,46.0,H
+dengue_009,dengue,A,5,Haematology,wbc,WBC Count,3.32,x10^3/uL,4.00 - 11.00,,,,3.32,10^3/uL,4.0,11.0,L
+dengue_010,dengue,B,0,Serology,dengue_ns1,Dengue NS1 Ag (ICT),Non-Reactive,,Non-Reactive,Non-Reactive,False,,,,,,
+dengue_010,dengue,B,1,Serology,dengue_igm,Dengue IgM (ICT),Non-Reactive,,Non-Reactive,Non-Reactive,False,,,,,,
+dengue_010,dengue,B,2,Serology,dengue_igg,Dengue IgG (ICT),Reactive,,Non-Reactive,Reactive,True,,,,,,H
+dengue_010,dengue,B,3,Haematology,platelets,Platelets,"319,311",/cmm,"150,000 - 450,000",,,,319.0,10^3/uL,150,450,
+dengue_010,dengue,B,4,Haematology,hct,Packed Cell Volume (PCV),47.6,%,M: 40.0-50.0  F: 36.0-46.0,,,,47.6,%,40.0,50.0,
+dengue_010,dengue,B,5,Haematology,wbc,Total Leucocyte Count (TLC),"9,066",/cmm,"4,000 - 11,000",,,,9.07,10^3/uL,4.0,11.0,

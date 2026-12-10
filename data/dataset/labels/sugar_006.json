@@ -1,0 +1,92 @@
+{
+  "report_id": "sugar_006",
+  "report_type": "sugar",
+  "lab_key": "B",
+  "lab_name": "Meridian Pathology Laboratory",
+  "layout": "open",
+  "generator_scenario": "prediabetes_range",
+  "patient": {
+    "name": "Imran Butt",
+    "age": 69,
+    "sex": "M",
+    "mr_no": "MR-723952",
+    "referred_by": "Dr. Danish Iqbal"
+  },
+  "sample_id": "B18-21406",
+  "collected": "26-Jan-2026 13:00",
+  "reported": "27-Jan-2026 12:27",
+  "title": "BLOOD GLUCOSE",
+  "specimen": "Plasma (Fluoride) / Whole Blood (EDTA)",
+  "note": "HbA1c reference (ADA): Normal < 5.7 %, Prediabetes 5.7-6.4 %, Diabetes >= 6.5 %.",
+  "tests": [
+    {
+      "order": 0,
+      "section": "",
+      "std_name": "glucose_random",
+      "name_printed": "Blood Sugar Random (BSR)",
+      "value_printed": "189",
+      "unit_printed": "mg/dL",
+      "ref_printed": "< 140",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 189.0,
+      "unit_std": "mg/dL",
+      "ref_low_std": null,
+      "ref_high_std": 140,
+      "flag": "H"
+    }
+  ],
+  "scan_meta": {
+    "rotation_deg": -0.4,
+    "page_corners": [
+      [
+        6.199999809265137,
+        -4.300000190734863
+      ],
+      [
+        1247.199951171875,
+        4.400000095367432
+      ],
+      [
+        1234.800048828125,
+        1758.300048828125
+      ],
+      [
+        -6.199999809265137,
+        1749.5999755859375
+      ]
+    ]
+  },
+  "photo_meta": {
+    "level": "easy",
+    "curl_px": 2.4,
+    "rotation_deg": -0.93,
+    "jpeg_quality": 88,
+    "page_corners": [
+      [
+        104.4,
+        131.2
+      ],
+      [
+        1443.4,
+        121.7
+      ],
+      [
+        1502.5,
+        1984.5
+      ],
+      [
+        150.2,
+        1990.9
+      ]
+    ],
+    "note": "page_corners = approx. corners of the paper in this photo (order: top-left, top-right, bottom-right, bottom-left)"
+  },
+  "files": {
+    "pdf": "pdf/sugar_006.pdf",
+    "scan": "scan/sugar_006_scan.jpg",
+    "photo": "photo/sugar_006_photo.jpg"
+  },
+  "synthetic": true
+}

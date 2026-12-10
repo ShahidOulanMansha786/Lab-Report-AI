@@ -1,0 +1,529 @@
+# =============================================================================
+# Lab Report Interpreter - Medical Rules v1 (DRAFT)
+# =============================================================================
+# Purpose : decide Condition + Severity + Specialist from extracted lab values.
+# Status  : DRAFT built from public guidelines (WHO, ADA, KDIGO, CDC/WHO dengue,
+#           hospital critical-value lists). It has NOT been reviewed by a
+#           doctor. Before real users see results, a doctor must check every
+#           threshold below.
+# Scope   : adults 18+, not pregnant. Outside scope -> tell user to show the
+#           report to a doctor, do not interpret.
+# Units   : all thresholds are in STANDARD units (see unit per rule). Your
+#           normalizer must convert SI units (g/L, umol/L, mmol/L ...) first.
+#
+# How the engine should work
+#   1. For each rule, find the test. If missing, skip the rule.
+#   2. Bands are checked top to bottom; the FIRST band that matches wins.
+#   3. Band keys:
+#        lt / lte / gt / gte : compare the value with a fixed number
+#        below_ref / above_ref : value outside the LAB'S OWN printed range
+#        x_uln_gt / x_uln_gte : value divided by the lab's upper limit (ULN)
+#   4. Patterns (bottom of file) combine several tests and can raise severity
+#      or replace the condition name with a more specific one.
+#   5. Overall report severity = the highest severity of all findings.
+#   6. If ANY finding is "critical", show the emergency banner FIRST, before
+#      any LLM text is generated.
+#   7. The LLM may explain findings but must never change severity.
+# =============================================================================
+
+version: 1
+status: draft_not_doctor_reviewed
+
+scope:
+  min_age: 18
+  pregnant: false
+  out_of_scope_message: >
+    These automatic checks are designed for non-pregnant adults. Please show
+    this report to a doctor for interpretation.
+
+disclaimer: >
+  This is an automated explanation of your lab values, not a diagnosis. Lab
+  results must be interpreted by a doctor together with your symptoms and
+  history.
+
+# -----------------------------------------------------------------------------
+# Severity levels
+# -----------------------------------------------------------------------------
+severity_levels:
+  - id: normal
+    rank: 0
+    color: green
+    label: Normal
+    action: No action needed beyond your routine check-ups.
+  - id: mild
+    rank: 1
+    color: yellow
+    label: Mildly abnormal
+    action: Not urgent. Discuss it with a doctor at your next routine visit (within a few weeks).
+  - id: moderate
+    rank: 2
+    color: orange
+    label: Needs attention
+    action: Book a doctor's appointment within the next few days.
+  - id: severe
+    rank: 3
+    color: red
+    label: Serious
+    action: See a doctor within 24 hours.
+  - id: critical
+    rank: 4
+    color: darkred
+    label: Critical - emergency
+    action: Seek emergency medical care now. Go to the nearest emergency department.
+
+# -----------------------------------------------------------------------------
+# Specialists
+# -----------------------------------------------------------------------------
+specialists:
+  gp:
+    title: General Physician / Family Doctor
+  internal_medicine:
+    title: Internal Medicine Specialist (Medical Specialist)
+  hematologist:
+    title: Hematologist (blood specialist)
+  gastroenterologist:
+    title: Gastroenterologist / Hepatologist (liver specialist)
+  nephrologist:
+    title: Nephrologist (kidney specialist)
+  endocrinologist:
+    title: Endocrinologist / Diabetologist (diabetes and hormone specialist)
+  emergency:
+    title: Emergency Department
+
+# Default rule of thumb when a rule does not name a specialist:
+#   mild -> gp, moderate -> gp or internal_medicine, severe -> the organ
+#   specialist, critical -> emergency.
+
+# -----------------------------------------------------------------------------
+# Derived values (compute before running rules)
+# -----------------------------------------------------------------------------
+derived:
+  anc:            # Absolute Neutrophil Count, 10^3/uL
+    formula: wbc * neutrophils / 100
+    unit: 10^3/uL
+  r_ratio:        # liver injury pattern (LiverTox): >5 hepatocellular, 2-5 mixed, <2 cholestatic
+    formula: (alt / alt_uln) / (alp / alp_uln)
+  dengue_active:
+    formula: dengue_ns1 == positive OR dengue_igm == positive
+
+# =============================================================================
+# SINGLE-TEST RULES
+# =============================================================================
+rules:
+
+  # ----------------------------- CBC ----------------------------------------
+  # Anemia: WHO 2024 cut-offs (men <13.0, non-pregnant women <12.0 g/dL;
+  # moderate 8.0-10.9; severe <8.0). Critical <7.0 from hospital lists.
+  - id: hb_low
+    panels: [cbc]
+    test: hemoglobin
+    unit: g/dL
+    condition: Anemia (low hemoglobin)
+    explain: Hemoglobin carries oxygen in the blood. Low levels can cause tiredness, weakness and shortness of breath.
+    bands:
+      - {lt: 7.0,  severity: critical, specialist: emergency}
+      - {lt: 8.0,  severity: severe,   specialist: hematologist, label: Severe anemia}
+      - {lt: 11.0, severity: moderate, specialist: internal_medicine, label: Moderate anemia}
+      - {below_ref: true, severity: mild, specialist: gp, label: Mild anemia}
+
+  - id: hb_high
+    panels: [cbc]
+    test: hemoglobin
+    unit: g/dL
+    condition: High hemoglobin
+    explain: Hemoglobin above normal can be due to dehydration, smoking or living at altitude, and sometimes a bone-marrow condition.
+    bands:
+      - {gt: 20.0, severity: critical, specialist: emergency}
+      - {gt: 18.5, sex: M, severity: moderate, specialist: hematologist}
+      - {gt: 16.5, sex: F, severity: moderate, specialist: hematologist}
+      - {above_ref: true, severity: mild, specialist: gp}
+
+  - id: wbc_high
+    panels: [cbc]
+    test: wbc
+    unit: 10^3/uL
+    condition: High white blood cell count (leukocytosis)
+    explain: White blood cells fight infection. A high count is most often due to infection or inflammation.
+    bands:
+      - {gt: 50.0, severity: critical, specialist: emergency}
+      - {gt: 25.0, severity: severe,   specialist: hematologist}
+      - {gt: 15.0, severity: moderate, specialist: internal_medicine}
+      - {above_ref: true, severity: mild, specialist: gp}
+
+  - id: wbc_low
+    panels: [cbc]
+    test: wbc
+    unit: 10^3/uL
+    condition: Low white blood cell count (leukopenia)
+    explain: A low white cell count can follow viral infections (including dengue) or some medicines, and can lower resistance to infection.
+    bands:
+      - {lt: 1.0, severity: critical, specialist: emergency}
+      - {lt: 2.0, severity: severe,   specialist: hematologist}
+      - {lt: 3.0, severity: moderate, specialist: internal_medicine}
+      - {below_ref: true, severity: mild, specialist: gp}
+
+  - id: anc_low
+    panels: [cbc]
+    test: anc            # derived
+    unit: 10^3/uL
+    condition: Low neutrophils (neutropenia)
+    explain: Neutrophils are the main infection-fighting white cells. Very low levels make serious infections more likely.
+    bands:
+      - {lt: 0.5, severity: critical, specialist: emergency, label: Severe neutropenia}
+      - {lt: 1.0, severity: severe,   specialist: hematologist, label: Moderate neutropenia}
+      - {lt: 1.5, severity: moderate, specialist: internal_medicine, label: Mild neutropenia}
+
+  - id: plt_low
+    panels: [cbc]           # dengue reports use rule dengue_platelets instead
+    test: platelets
+    unit: 10^3/uL
+    condition: Low platelets (thrombocytopenia)
+    explain: Platelets help blood clot. Very low levels raise the risk of bleeding.
+    bands:
+      - {lt: 20,  severity: critical, specialist: emergency}
+      - {lt: 50,  severity: severe,   specialist: hematologist}
+      - {lt: 100, severity: moderate, specialist: internal_medicine}
+      - {below_ref: true, severity: mild, specialist: gp}
+
+  - id: plt_high
+    panels: [cbc]
+    test: platelets
+    unit: 10^3/uL
+    condition: High platelets (thrombocytosis)
+    explain: High platelets are often a reaction to infection, inflammation or iron deficiency.
+    bands:
+      - {gt: 1000, severity: severe,   specialist: hematologist}
+      - {gt: 600,  severity: moderate, specialist: internal_medicine}
+      - {above_ref: true, severity: mild, specialist: gp}
+
+  - id: eos_high
+    panels: [cbc]
+    test: eosinophils
+    unit: "%"
+    condition: High eosinophils (eosinophilia)
+    explain: Eosinophils rise with allergies, asthma and some parasite infections.
+    bands:
+      - {gt: 15, severity: moderate, specialist: internal_medicine}
+      - {above_ref: true, severity: mild, specialist: gp}
+
+  # ----------------------------- LFT ----------------------------------------
+  # Transaminase grading by multiples of ULN: mild <5x, moderate 5-15x,
+  # severe >15x. ALT/AST >=1000 U/L counts as severe (also a WHO severe-dengue
+  # organ-involvement marker).
+  - id: alt_high
+    panels: [lft]
+    test: alt
+    unit: U/L
+    condition: Raised liver enzyme ALT
+    explain: ALT leaks from liver cells when they are irritated or damaged (for example fatty liver, hepatitis, alcohol or medicines).
+    bands:
+      - {gte: 1000,    severity: severe,   specialist: gastroenterologist}
+      - {x_uln_gt: 15, severity: severe,   specialist: gastroenterologist}
+      - {x_uln_gt: 5,  severity: moderate, specialist: gastroenterologist}
+      - {above_ref: true, severity: mild,  specialist: gp}
+
+  - id: ast_high
+    panels: [lft]
+    test: ast
+    unit: U/L
+    condition: Raised liver enzyme AST
+    explain: AST comes from the liver and also from muscles and the heart, so it is read together with ALT.
+    bands:
+      - {gte: 1000,    severity: severe,   specialist: gastroenterologist}
+      - {x_uln_gt: 15, severity: severe,   specialist: gastroenterologist}
+      - {x_uln_gt: 5,  severity: moderate, specialist: gastroenterologist}
+      - {above_ref: true, severity: mild,  specialist: gp}
+
+  - id: alp_high
+    panels: [lft]
+    test: alp
+    unit: U/L
+    condition: Raised alkaline phosphatase (ALP)
+    explain: ALP rises when bile flow is blocked or slowed, and also with some bone conditions.
+    bands:
+      - {x_uln_gt: 4, severity: severe,   specialist: gastroenterologist}
+      - {x_uln_gt: 2, severity: moderate, specialist: gastroenterologist}
+      - {above_ref: true, severity: mild, specialist: gp}
+
+  - id: ggt_high
+    panels: [lft]
+    test: ggt
+    unit: U/L
+    condition: Raised GGT
+    explain: GGT rises with bile-duct problems, alcohol use and some medicines.
+    bands:
+      - {x_uln_gt: 5, severity: moderate, specialist: gastroenterologist}
+      - {above_ref: true, severity: mild, specialist: gp}
+
+  - id: bili_high
+    panels: [lft]
+    test: bilirubin_total
+    unit: mg/dL
+    condition: High bilirubin
+    explain: Bilirubin is a yellow pigment cleared by the liver. Above about 2.5 mg/dL the skin and eyes may look yellow (jaundice).
+    bands:
+      - {gt: 10.0, severity: severe,   specialist: gastroenterologist, label: Marked jaundice range}
+      - {gt: 2.5,  severity: moderate, specialist: gastroenterologist, label: Jaundice range}
+      - {above_ref: true, severity: mild, specialist: gp}
+
+  - id: albumin_low
+    panels: [lft]
+    test: albumin
+    unit: g/dL
+    condition: Low albumin
+    explain: Albumin is a protein made by the liver. Low levels can come from liver or kidney disease, poor nutrition or long illness.
+    bands:
+      - {lt: 2.5, severity: severe,   specialist: internal_medicine}
+      - {lt: 3.0, severity: moderate, specialist: internal_medicine}
+      - {below_ref: true, severity: mild, specialist: gp}
+
+  # ----------------------------- RFT ----------------------------------------
+  # eGFR: KDIGO categories. G1 (>=90) and G2 (60-89) are not CKD on their own
+  # without other signs of kidney damage.
+  - id: egfr_low
+    panels: [rft]
+    test: egfr
+    unit: mL/min/1.73m2
+    condition: Reduced kidney filtration (low eGFR)
+    explain: eGFR estimates how well the kidneys filter blood. Lower numbers mean the kidneys are filtering less.
+    bands:
+      - {lt: 15, severity: critical, specialist: emergency,    label: "Very low kidney function (KDIGO G5)"}
+      - {lt: 30, severity: severe,   specialist: nephrologist, label: "Severely reduced (KDIGO G4)"}
+      - {lt: 45, severity: moderate, specialist: nephrologist, label: "Moderately reduced (KDIGO G3b)"}
+      - {lt: 60, severity: mild,     specialist: gp,           label: "Mildly to moderately reduced (KDIGO G3a)"}
+    note_60_89: An eGFR of 60-89 is "mildly decreased" (G2). On its own, without other kidney findings, it is common with age and is not called kidney disease. Report as normal, with this note.
+
+  - id: creatinine_high
+    panels: [rft]
+    test: creatinine
+    unit: mg/dL
+    condition: High creatinine
+    explain: Creatinine is a waste product cleared by the kidneys. It rises when kidney filtration drops.
+    bands:
+      - {gt: 4.0, severity: severe,   specialist: nephrologist}
+      - {gt: 2.0, severity: moderate, specialist: nephrologist}
+      - {above_ref: true, severity: mild, specialist: gp}
+
+  - id: urea_high
+    panels: [rft]
+    test: urea          # if the lab reports BUN, convert: urea = BUN x 2.14
+    unit: mg/dL
+    condition: High urea
+    explain: Urea rises with reduced kidney function, dehydration or a very high protein intake.
+    bands:
+      - {gt: 107, severity: severe,   specialist: nephrologist}    # = BUN > 50
+      - {gt: 80,  severity: moderate, specialist: internal_medicine}
+      - {above_ref: true, severity: mild, specialist: gp}
+
+  # Potassium: hospital critical limits ~<2.5 and >=6.5 mmol/L.
+  - id: k_high
+    panels: [rft]
+    test: potassium
+    unit: mmol/L
+    condition: High potassium (hyperkalemia)
+    explain: Potassium controls the heart rhythm. Very high levels can cause dangerous heart rhythm problems.
+    caution: A delayed or damaged (hemolysed) blood sample can falsely raise potassium. A doctor may repeat the test.
+    bands:
+      - {gte: 6.5, severity: critical, specialist: emergency}
+      - {gte: 6.0, severity: severe,   specialist: nephrologist}
+      - {gte: 5.6, severity: moderate, specialist: internal_medicine}
+      - {above_ref: true, severity: mild, specialist: gp}
+
+  - id: k_low
+    panels: [rft]
+    test: potassium
+    unit: mmol/L
+    condition: Low potassium (hypokalemia)
+    explain: Low potassium can cause muscle weakness, cramps and heart rhythm problems.
+    bands:
+      - {lt: 2.5, severity: critical, specialist: emergency}
+      - {lt: 3.0, severity: severe,   specialist: internal_medicine}
+      - {below_ref: true, severity: moderate, specialist: gp}
+
+  # Sodium: hospital critical limits ~<120 and >=160 mmol/L.
+  - id: na_low
+    panels: [rft]
+    test: sodium
+    unit: mmol/L
+    condition: Low sodium (hyponatremia)
+    explain: Low sodium can cause headache, confusion and, when very low, seizures.
+    bands:
+      - {lt: 120, severity: critical, specialist: emergency}
+      - {lt: 125, severity: severe,   specialist: internal_medicine}
+      - {lt: 130, severity: moderate, specialist: internal_medicine}
+      - {below_ref: true, severity: mild, specialist: gp}
+
+  - id: na_high
+    panels: [rft]
+    test: sodium
+    unit: mmol/L
+    condition: High sodium (hypernatremia)
+    explain: High sodium usually means the body is short of water.
+    bands:
+      - {gte: 160, severity: critical, specialist: emergency}
+      - {gte: 155, severity: severe,   specialist: internal_medicine}
+      - {gte: 150, severity: moderate, specialist: internal_medicine}
+      - {above_ref: true, severity: mild, specialist: gp}
+
+  - id: uric_high
+    panels: [rft]
+    test: uric_acid
+    unit: mg/dL
+    condition: High uric acid (hyperuricemia)
+    explain: High uric acid can lead to gout (painful joints) and kidney stones.
+    bands:
+      - {gt: 9.0, severity: moderate, specialist: internal_medicine}
+      - {above_ref: true, severity: mild, specialist: gp}
+
+  # ----------------------------- SUGAR --------------------------------------
+  # ADA: fasting 100-125 prediabetes, >=126 diabetes range; HbA1c 5.7-6.4
+  # prediabetes, >=6.5 diabetes range; random >=200 diabetes range only with
+  # symptoms. Diagnosis needs a repeat/confirming test. ADA level-2
+  # hypoglycemia <54 mg/dL. Critical limits from hospital lists.
+  - id: glucose_fasting
+    panels: [sugar]
+    test: glucose_fasting
+    unit: mg/dL
+    condition: Fasting blood sugar
+    bands:
+      - {lt: 40,   severity: critical, specialist: emergency,       label: Very low blood sugar (hypoglycemia)}
+      - {lt: 54,   severity: severe,   specialist: internal_medicine, label: Low blood sugar (hypoglycemia)}
+      - {lt: 70,   severity: moderate, specialist: gp,              label: Slightly low blood sugar}
+      - {gte: 400, severity: critical, specialist: emergency,       label: Very high blood sugar}
+      - {gte: 250, severity: severe,   specialist: endocrinologist, label: High blood sugar - diabetes range}
+      - {gte: 126, severity: moderate, specialist: endocrinologist, label: Diabetes range}
+      - {gte: 100, severity: mild,     specialist: gp,              label: Prediabetes range (impaired fasting glucose)}
+    explain_diabetes_range: A fasting sugar of 126 mg/dL or more is in the diabetes range. Doctors confirm diabetes with a second test.
+    explain_prediabetes: A fasting sugar of 100-125 mg/dL is higher than normal but below the diabetes range. Lifestyle changes help prevent diabetes.
+
+  - id: glucose_random
+    panels: [sugar]
+    test: glucose_random
+    unit: mg/dL
+    condition: Random blood sugar
+    bands:
+      - {lt: 40,   severity: critical, specialist: emergency,       label: Very low blood sugar (hypoglycemia)}
+      - {lt: 54,   severity: severe,   specialist: internal_medicine, label: Low blood sugar (hypoglycemia)}
+      - {lt: 70,   severity: moderate, specialist: gp,              label: Slightly low blood sugar}
+      - {gte: 400, severity: critical, specialist: emergency,       label: Very high blood sugar}
+      - {gte: 300, severity: severe,   specialist: endocrinologist, label: High blood sugar}
+      - {gte: 200, severity: moderate, specialist: endocrinologist, label: Diabetes range if you have symptoms}
+      - {gte: 140, severity: mild,     specialist: gp,              label: Above typical - a fasting sugar or HbA1c test is advised}
+
+  - id: hba1c
+    panels: [sugar]
+    test: hba1c
+    unit: "%"
+    condition: HbA1c (average sugar over ~3 months)
+    bands:
+      - {gte: 9.0, severity: severe,   specialist: endocrinologist, label: Diabetes range - poorly controlled}
+      - {gte: 6.5, severity: moderate, specialist: endocrinologist, label: Diabetes range}
+      - {gte: 5.7, severity: mild,     specialist: gp,              label: Prediabetes range}
+
+  # ----------------------------- DENGUE -------------------------------------
+  # NS1 = early infection (first days of fever); IgM = recent infection;
+  # IgG alone = past infection. WHO warning sign: rising hematocrit with a
+  # rapid fall in platelets. Platelets <100k is a classic dengue criterion.
+  - id: dengue_serology
+    panels: [dengue]
+    condition: Dengue test result
+    cases:
+      - when: dengue_active
+        severity: moderate
+        specialist: internal_medicine
+        label: Current or recent dengue infection likely
+        action_override: See a doctor within 24 hours. Drink plenty of fluids, avoid painkillers like aspirin and ibuprofen, and repeat the CBC as your doctor advises.
+        warning_signs_to_show: [severe abdominal pain, repeated vomiting, bleeding from gums or nose, blood in vomit or stool, extreme tiredness or restlessness, difficulty breathing]
+      - when: dengue_igg == positive AND NOT dengue_active
+        severity: normal
+        specialist: gp
+        label: Past dengue infection (not a current infection)
+        note: A second dengue infection can be more serious, so take mosquito protection seriously.
+      - when: all negative
+        severity: normal
+        label: No dengue detected
+        note: Very early infection can be missed. If fever continues, see a doctor and repeat the test.
+
+  - id: dengue_platelets
+    panels: [dengue]
+    only_if: dengue_active
+    test: platelets
+    unit: 10^3/uL
+    condition: Low platelets in dengue
+    bands:
+      - {lt: 20,  severity: critical, specialist: emergency}
+      - {lt: 100, severity: severe,   specialist: internal_medicine, label: Platelets below 100,000 - close monitoring needed}
+      - {below_ref: true, severity: moderate, specialist: internal_medicine}
+
+  - id: dengue_hct_high
+    panels: [dengue]
+    only_if: dengue_active
+    test: hct
+    unit: "%"
+    condition: High hematocrit in dengue (possible plasma leakage)
+    bands:
+      - {above_ref: true, severity: severe, specialist: internal_medicine}
+
+# =============================================================================
+# PATTERNS (combinations of tests)
+# =============================================================================
+patterns:
+  - id: microcytic_anemia
+    when: [hemoglobin below_ref, mcv < 80]
+    condition: Possible iron-deficiency type anemia (small red cells)
+    severity: same_as hb_low
+    explain: Small, pale red cells most often come from low iron (diet, heavy periods, blood loss). Thalassemia trait can look similar, so a doctor may order iron studies.
+  - id: macrocytic_anemia
+    when: [hemoglobin below_ref, mcv > 100]
+    condition: Possible vitamin B12 or folate deficiency type anemia (large red cells)
+    severity: same_as hb_low
+    explain: Large red cells are often linked to low vitamin B12 or folate, and sometimes liver or thyroid problems.
+  - id: pancytopenia
+    when: [hemoglobin below_ref, wbc below_ref, platelets below_ref]
+    condition: All three blood cell lines are low
+    severity: at_least severe
+    specialist: hematologist
+  - id: neutrophilic_leukocytosis
+    when: [wbc above_ref, neutrophils > 75]
+    condition: High white cells with high neutrophils - often seen with bacterial infection
+    severity: same_as wbc_high
+  - id: hys_law_pattern
+    when: [alt x_uln > 3, bilirubin_total x_uln > 2]
+    condition: Liver injury with raised bilirubin
+    severity: at_least severe
+    specialist: gastroenterologist
+    explain: Raised liver enzymes together with raised bilirubin can mean significant liver injury.
+  - id: liver_pattern_hepatocellular
+    when: [alt above_ref, r_ratio > 5]
+    condition: Hepatocellular pattern (liver cell irritation, e.g. hepatitis or fatty liver)
+    severity: keep
+  - id: liver_pattern_cholestatic
+    when: [alp above_ref, r_ratio < 2]
+    condition: Cholestatic pattern (slowed or blocked bile flow)
+    severity: keep
+  - id: isolated_indirect_bilirubin
+    when: [bilirubin_total above_ref, bilirubin_direct within_ref, alt within_ref, alp within_ref]
+    condition: Isolated mild rise in unconjugated bilirubin - often a harmless inherited trait (Gilbert syndrome); can also come from red-cell breakdown
+    severity: mild
+    specialist: gp
+  - id: dengue_warning_lab
+    when: [dengue_active, platelets < 100, hct above_ref]
+    condition: Dengue with laboratory warning signs (falling platelets with high hematocrit)
+    severity: at_least severe
+    action_override: See a doctor today. Hospital assessment may be needed.
+  - id: dengue_liver
+    when: [dengue_active, alt >= 1000]
+    condition: Dengue with severe liver involvement
+    severity: critical
+    specialist: emergency
+
+# =============================================================================
+# Sources (for your report's references)
+# =============================================================================
+sources:
+  - WHO 2024. Guideline on haemoglobin cutoffs to define anaemia in individuals and populations.
+  - American Diabetes Association. Standards of Care - Diagnosis and Classification of Diabetes.
+  - KDIGO 2012 CKD guideline - GFR categories G1-G5.
+  - WHO 2009 dengue classification and warning signs; CDC Dengue clinical guidance.
+  - LiverTox (NIH) - severity grading and R ratio for liver injury.
+  - Hospital laboratory critical (panic) value lists, e.g. Labcorp, URMC, UCSF.

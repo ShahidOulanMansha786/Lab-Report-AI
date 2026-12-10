@@ -1,0 +1,177 @@
+{
+  "report_id": "dengue_006",
+  "report_type": "dengue",
+  "lab_key": "B",
+  "lab_name": "Meridian Pathology Laboratory",
+  "layout": "open",
+  "generator_scenario": "secondary_dengue_pattern",
+  "patient": {
+    "name": "Tariq Abbasi",
+    "age": 35,
+    "sex": "M",
+    "mr_no": "MR-702833",
+    "referred_by": "Dr. Ahmed Sheikh"
+  },
+  "sample_id": "B32-63363",
+  "collected": "26-Jul-2026 13:33",
+  "reported": "26-Jul-2026 22:06",
+  "title": "DENGUE PANEL",
+  "specimen": "Serum / Whole Blood (EDTA)",
+  "note": "NS1 is usually detectable in the first days of fever; IgM appears later. Negative serology does not rule out early infection.",
+  "tests": [
+    {
+      "order": 0,
+      "section": "Serology",
+      "std_name": "dengue_ns1",
+      "name_printed": "Dengue NS1 Ag (ICT)",
+      "value_printed": "Reactive",
+      "unit_printed": "",
+      "ref_printed": "Non-Reactive",
+      "result_text": "Reactive",
+      "result_positive": true,
+      "index_value": null,
+      "value_std": null,
+      "unit_std": null,
+      "ref_low_std": null,
+      "ref_high_std": null,
+      "flag": "H"
+    },
+    {
+      "order": 1,
+      "section": "Serology",
+      "std_name": "dengue_igm",
+      "name_printed": "Dengue IgM (ICT)",
+      "value_printed": "Reactive",
+      "unit_printed": "",
+      "ref_printed": "Non-Reactive",
+      "result_text": "Reactive",
+      "result_positive": true,
+      "index_value": null,
+      "value_std": null,
+      "unit_std": null,
+      "ref_low_std": null,
+      "ref_high_std": null,
+      "flag": "H"
+    },
+    {
+      "order": 2,
+      "section": "Serology",
+      "std_name": "dengue_igg",
+      "name_printed": "Dengue IgG (ICT)",
+      "value_printed": "Reactive",
+      "unit_printed": "",
+      "ref_printed": "Non-Reactive",
+      "result_text": "Reactive",
+      "result_positive": true,
+      "index_value": null,
+      "value_std": null,
+      "unit_std": null,
+      "ref_low_std": null,
+      "ref_high_std": null,
+      "flag": "H"
+    },
+    {
+      "order": 3,
+      "section": "Haematology",
+      "std_name": "platelets",
+      "name_printed": "Platelets",
+      "value_printed": "79,138",
+      "unit_printed": "/cmm",
+      "ref_printed": "150,000 - 450,000",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 79.0,
+      "unit_std": "10^3/uL",
+      "ref_low_std": 150,
+      "ref_high_std": 450,
+      "flag": "L"
+    },
+    {
+      "order": 4,
+      "section": "Haematology",
+      "std_name": "hct",
+      "name_printed": "Packed Cell Volume (PCV)",
+      "value_printed": "39.5",
+      "unit_printed": "%",
+      "ref_printed": "M: 40.0-50.0  F: 36.0-46.0",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 39.5,
+      "unit_std": "%",
+      "ref_low_std": 40.0,
+      "ref_high_std": 50.0,
+      "flag": "L"
+    },
+    {
+      "order": 5,
+      "section": "Haematology",
+      "std_name": "wbc",
+      "name_printed": "Total Leucocyte Count (TLC)",
+      "value_printed": "3,507",
+      "unit_printed": "/cmm",
+      "ref_printed": "4,000 - 11,000",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 3.51,
+      "unit_std": "10^3/uL",
+      "ref_low_std": 4.0,
+      "ref_high_std": 11.0,
+      "flag": "L"
+    }
+  ],
+  "scan_meta": {
+    "rotation_deg": 0.02,
+    "page_corners": [
+      [
+        -0.30000001192092896,
+        0.20000000298023224
+      ],
+      [
+        1240.699951171875,
+        -0.20000000298023224
+      ],
+      [
+        1241.300048828125,
+        1753.800048828125
+      ],
+      [
+        0.30000001192092896,
+        1754.199951171875
+      ]
+    ]
+  },
+  "photo_meta": {
+    "level": "easy",
+    "curl_px": 0.3,
+    "rotation_deg": -1.39,
+    "jpeg_quality": 88,
+    "page_corners": [
+      [
+        159.7,
+        231.0
+      ],
+      [
+        1408.3,
+        213.5
+      ],
+      [
+        1430.6,
+        1953.4
+      ],
+      [
+        202.3,
+        1976.0
+      ]
+    ],
+    "note": "page_corners = approx. corners of the paper in this photo (order: top-left, top-right, bottom-right, bottom-left)"
+  },
+  "files": {
+    "pdf": "pdf/dengue_006.pdf",
+    "scan": "scan/dengue_006_scan.jpg",
+    "photo": "photo/dengue_006_photo.jpg"
+  },
+  "synthetic": true
+}

@@ -1,0 +1,92 @@
+{
+  "report_id": "sugar_003",
+  "report_type": "sugar",
+  "lab_key": "C",
+  "lab_name": "BlueLeaf Clinical Laboratory",
+  "layout": "band",
+  "generator_scenario": "diabetes_range",
+  "patient": {
+    "name": "Sana Sheikh",
+    "age": 21,
+    "sex": "F",
+    "mr_no": "MR-941134",
+    "referred_by": "Dr. Ali Mirza"
+  },
+  "sample_id": "C55-72873",
+  "collected": "20-Jul-2026 09:20",
+  "reported": "20-Jul-2026 18:01",
+  "title": "BLOOD GLUCOSE",
+  "specimen": "Plasma (Fluoride) / Whole Blood (EDTA)",
+  "note": "HbA1c reference (ADA): Normal < 5.7 %, Prediabetes 5.7-6.4 %, Diabetes >= 6.5 %.",
+  "tests": [
+    {
+      "order": 0,
+      "section": "",
+      "std_name": "hba1c",
+      "name_printed": "HbA1c",
+      "value_printed": "9.7",
+      "unit_printed": "%",
+      "ref_printed": "4.0 – 5.6",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 9.7,
+      "unit_std": "%",
+      "ref_low_std": 4.0,
+      "ref_high_std": 5.6,
+      "flag": "H"
+    }
+  ],
+  "scan_meta": {
+    "rotation_deg": 0.16,
+    "page_corners": [
+      [
+        -2.5,
+        1.7000000476837158
+      ],
+      [
+        1238.5,
+        -1.7000000476837158
+      ],
+      [
+        1243.5,
+        1752.300048828125
+      ],
+      [
+        2.5,
+        1755.699951171875
+      ]
+    ]
+  },
+  "photo_meta": {
+    "level": "medium",
+    "curl_px": 7.1,
+    "rotation_deg": 5.38,
+    "jpeg_quality": 75,
+    "page_corners": [
+      [
+        236.8,
+        109.7
+      ],
+      [
+        1479.5,
+        259.1
+      ],
+      [
+        1315.2,
+        1955.3
+      ],
+      [
+        92.6,
+        1829.7
+      ]
+    ],
+    "note": "page_corners = approx. corners of the paper in this photo (order: top-left, top-right, bottom-right, bottom-left)"
+  },
+  "files": {
+    "pdf": "pdf/sugar_003.pdf",
+    "scan": "scan/sugar_003_scan.jpg",
+    "photo": "photo/sugar_003_photo.jpg"
+  },
+  "synthetic": true
+}

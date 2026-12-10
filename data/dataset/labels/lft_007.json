@@ -1,0 +1,262 @@
+{
+  "report_id": "lft_007",
+  "report_type": "lft",
+  "lab_key": "C",
+  "lab_name": "BlueLeaf Clinical Laboratory",
+  "layout": "band",
+  "generator_scenario": "mild_transaminase_rise",
+  "patient": {
+    "name": "Zainab Khan",
+    "age": 41,
+    "sex": "F",
+    "mr_no": "MR-571778",
+    "referred_by": "Dr. Zainab Abbasi"
+  },
+  "sample_id": "C66-20077",
+  "collected": "19-Mar-2026 20:33",
+  "reported": "20-Mar-2026 20:23",
+  "title": "LIVER FUNCTION TESTS (LFT)",
+  "specimen": "Serum",
+  "note": "Interpret liver enzymes together with clinical history and imaging where needed.",
+  "tests": [
+    {
+      "order": 0,
+      "section": "",
+      "std_name": "bilirubin_total",
+      "name_printed": "T. Bilirubin",
+      "value_printed": "10",
+      "unit_printed": "µmol/L",
+      "ref_printed": "2 – 21",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 0.6,
+      "unit_std": "mg/dL",
+      "ref_low_std": 0.1,
+      "ref_high_std": 1.2,
+      "flag": ""
+    },
+    {
+      "order": 1,
+      "section": "",
+      "std_name": "bilirubin_direct",
+      "name_printed": "D. Bilirubin",
+      "value_printed": "1",
+      "unit_printed": "µmol/L",
+      "ref_printed": "0 – 5",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 0.08,
+      "unit_std": "mg/dL",
+      "ref_low_std": 0.0,
+      "ref_high_std": 0.3,
+      "flag": ""
+    },
+    {
+      "order": 2,
+      "section": "",
+      "std_name": "bilirubin_indirect",
+      "name_printed": "I. Bilirubin",
+      "value_printed": "9",
+      "unit_printed": "µmol/L",
+      "ref_printed": "2 – 15",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 0.52,
+      "unit_std": "mg/dL",
+      "ref_low_std": 0.1,
+      "ref_high_std": 0.9,
+      "flag": ""
+    },
+    {
+      "order": 3,
+      "section": "",
+      "std_name": "alt",
+      "name_printed": "ALT",
+      "value_printed": "69",
+      "unit_printed": "U/L",
+      "ref_printed": "0 – 40",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 69.0,
+      "unit_std": "U/L",
+      "ref_low_std": 0,
+      "ref_high_std": 40,
+      "flag": "H"
+    },
+    {
+      "order": 4,
+      "section": "",
+      "std_name": "ast",
+      "name_printed": "AST",
+      "value_printed": "92",
+      "unit_printed": "U/L",
+      "ref_printed": "0 – 40",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 92.0,
+      "unit_std": "U/L",
+      "ref_low_std": 0,
+      "ref_high_std": 40,
+      "flag": "H"
+    },
+    {
+      "order": 5,
+      "section": "",
+      "std_name": "alp",
+      "name_printed": "ALP",
+      "value_printed": "53",
+      "unit_printed": "U/L",
+      "ref_printed": "40 – 129",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 53.0,
+      "unit_std": "U/L",
+      "ref_low_std": 40,
+      "ref_high_std": 129,
+      "flag": ""
+    },
+    {
+      "order": 6,
+      "section": "",
+      "std_name": "ggt",
+      "name_printed": "GGT",
+      "value_printed": "21",
+      "unit_printed": "U/L",
+      "ref_printed": "8 – 61",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 21.0,
+      "unit_std": "U/L",
+      "ref_low_std": 8,
+      "ref_high_std": 61,
+      "flag": ""
+    },
+    {
+      "order": 7,
+      "section": "",
+      "std_name": "total_protein",
+      "name_printed": "T. Protein",
+      "value_printed": "76",
+      "unit_printed": "g/L",
+      "ref_printed": "64 – 83",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 7.6,
+      "unit_std": "g/dL",
+      "ref_low_std": 6.4,
+      "ref_high_std": 8.3,
+      "flag": ""
+    },
+    {
+      "order": 8,
+      "section": "",
+      "std_name": "albumin",
+      "name_printed": "Albumin",
+      "value_printed": "40",
+      "unit_printed": "g/L",
+      "ref_printed": "35 – 52",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 4.0,
+      "unit_std": "g/dL",
+      "ref_low_std": 3.5,
+      "ref_high_std": 5.2,
+      "flag": ""
+    },
+    {
+      "order": 9,
+      "section": "",
+      "std_name": "globulin",
+      "name_printed": "Globulin",
+      "value_printed": "36",
+      "unit_printed": "g/L",
+      "ref_printed": "20 – 35",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 3.6,
+      "unit_std": "g/dL",
+      "ref_low_std": 2.0,
+      "ref_high_std": 3.5,
+      "flag": "H"
+    },
+    {
+      "order": 10,
+      "section": "",
+      "std_name": "ag_ratio",
+      "name_printed": "A:G",
+      "value_printed": "1.13",
+      "unit_printed": "ratio",
+      "ref_printed": "1.10 – 2.50",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 1.13,
+      "unit_std": "ratio",
+      "ref_low_std": 1.1,
+      "ref_high_std": 2.5,
+      "flag": ""
+    }
+  ],
+  "scan_meta": {
+    "rotation_deg": 0.27,
+    "page_corners": [
+      [
+        -4.099999904632568,
+        2.9000000953674316
+      ],
+      [
+        1236.9000244140625,
+        -2.9000000953674316
+      ],
+      [
+        1245.0999755859375,
+        1751.0999755859375
+      ],
+      [
+        4.099999904632568,
+        1756.9000244140625
+      ]
+    ]
+  },
+  "photo_meta": {
+    "level": "easy",
+    "curl_px": 4.0,
+    "rotation_deg": 0.45,
+    "jpeg_quality": 87,
+    "page_corners": [
+      [
+        180.9,
+        172.1
+      ],
+      [
+        1431.7,
+        178.1
+      ],
+      [
+        1411.5,
+        1929.2
+      ],
+      [
+        171.0,
+        1891.7
+      ]
+    ],
+    "note": "page_corners = approx. corners of the paper in this photo (order: top-left, top-right, bottom-right, bottom-left)"
+  },
+  "files": {
+    "pdf": "pdf/lft_007.pdf",
+    "scan": "scan/lft_007_scan.jpg",
+    "photo": "photo/lft_007_photo.jpg"
+  },
+  "synthetic": true
+}

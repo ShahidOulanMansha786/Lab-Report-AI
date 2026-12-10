@@ -1,0 +1,92 @@
+{
+  "report_id": "sugar_010",
+  "report_type": "sugar",
+  "lab_key": "B",
+  "lab_name": "Meridian Pathology Laboratory",
+  "layout": "open",
+  "generator_scenario": "hypoglycemia_range",
+  "patient": {
+    "name": "Waqas Akhtar",
+    "age": 74,
+    "sex": "M",
+    "mr_no": "MR-879746",
+    "referred_by": "Dr. Junaid Iqbal"
+  },
+  "sample_id": "B76-78564",
+  "collected": "28-Jan-2026 08:12",
+  "reported": "29-Jan-2026 06:32",
+  "title": "BLOOD GLUCOSE",
+  "specimen": "Plasma (Fluoride) / Whole Blood (EDTA)",
+  "note": "HbA1c reference (ADA): Normal < 5.7 %, Prediabetes 5.7-6.4 %, Diabetes >= 6.5 %.",
+  "tests": [
+    {
+      "order": 0,
+      "section": "",
+      "std_name": "hba1c",
+      "name_printed": "Glycated Haemoglobin (HbA1c)",
+      "value_printed": "5.0",
+      "unit_printed": "%",
+      "ref_printed": "4.0 - 5.6",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 5.0,
+      "unit_std": "%",
+      "ref_low_std": 4.0,
+      "ref_high_std": 5.6,
+      "flag": ""
+    }
+  ],
+  "scan_meta": {
+    "rotation_deg": 0.68,
+    "page_corners": [
+      [
+        -10.300000190734863,
+        7.400000095367432
+      ],
+      [
+        1230.5999755859375,
+        -7.300000190734863
+      ],
+      [
+        1251.300048828125,
+        1746.5999755859375
+      ],
+      [
+        10.399999618530273,
+        1761.300048828125
+      ]
+    ]
+  },
+  "photo_meta": {
+    "level": "hard",
+    "curl_px": 7.2,
+    "rotation_deg": -3.24,
+    "jpeg_quality": 70,
+    "page_corners": [
+      [
+        265.6,
+        165.2
+      ],
+      [
+        1412.2,
+        59.2
+      ],
+      [
+        1480.0,
+        1907.0
+      ],
+      [
+        364.3,
+        1989.2
+      ]
+    ],
+    "note": "page_corners = approx. corners of the paper in this photo (order: top-left, top-right, bottom-right, bottom-left)"
+  },
+  "files": {
+    "pdf": "pdf/sugar_010.pdf",
+    "scan": "scan/sugar_010_scan.jpg",
+    "photo": "photo/sugar_010_photo.jpg"
+  },
+  "synthetic": true
+}

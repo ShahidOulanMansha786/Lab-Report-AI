@@ -1,0 +1,109 @@
+{
+  "report_id": "sugar_009",
+  "report_type": "sugar",
+  "lab_key": "A",
+  "lab_name": "CRESCENT VALLEY DIAGNOSTICS",
+  "layout": "boxed",
+  "generator_scenario": "hypoglycemia_range",
+  "patient": {
+    "name": "Amna Chaudhry",
+    "age": 66,
+    "sex": "F",
+    "mr_no": "MR-629146",
+    "referred_by": "Dr. Hassan Hussain"
+  },
+  "sample_id": "A56-95267",
+  "collected": "30-Jul-2026 07:05",
+  "reported": "30-Jul-2026 16:51",
+  "title": "BLOOD GLUCOSE",
+  "specimen": "Plasma (Fluoride) / Whole Blood (EDTA)",
+  "note": "HbA1c reference (ADA): Normal < 5.7 %, Prediabetes 5.7-6.4 %, Diabetes >= 6.5 %.",
+  "tests": [
+    {
+      "order": 0,
+      "section": "",
+      "std_name": "glucose_fasting",
+      "name_printed": "Glucose Fasting",
+      "value_printed": "66",
+      "unit_printed": "mg/dL",
+      "ref_printed": "70 - 99",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 66.0,
+      "unit_std": "mg/dL",
+      "ref_low_std": 70,
+      "ref_high_std": 99,
+      "flag": "L"
+    },
+    {
+      "order": 1,
+      "section": "",
+      "std_name": "hba1c",
+      "name_printed": "HbA1c",
+      "value_printed": "4.6",
+      "unit_printed": "%",
+      "ref_printed": "4.0 - 5.6",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 4.6,
+      "unit_std": "%",
+      "ref_low_std": 4.0,
+      "ref_high_std": 5.6,
+      "flag": ""
+    }
+  ],
+  "scan_meta": {
+    "rotation_deg": 1.05,
+    "page_corners": [
+      [
+        -16.0,
+        11.5
+      ],
+      [
+        1224.800048828125,
+        -11.199999809265137
+      ],
+      [
+        1257.0,
+        1742.5
+      ],
+      [
+        16.200000762939453,
+        1765.199951171875
+      ]
+    ]
+  },
+  "photo_meta": {
+    "level": "medium",
+    "curl_px": 3.8,
+    "rotation_deg": -4.76,
+    "jpeg_quality": 74,
+    "page_corners": [
+      [
+        178.4,
+        203.9
+      ],
+      [
+        1393.2,
+        139.6
+      ],
+      [
+        1549.5,
+        1977.1
+      ],
+      [
+        289.9,
+        2055.2
+      ]
+    ],
+    "note": "page_corners = approx. corners of the paper in this photo (order: top-left, top-right, bottom-right, bottom-left)"
+  },
+  "files": {
+    "pdf": "pdf/sugar_009.pdf",
+    "scan": "scan/sugar_009_scan.jpg",
+    "photo": "photo/sugar_009_photo.jpg"
+  },
+  "synthetic": true
+}

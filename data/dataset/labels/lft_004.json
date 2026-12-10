@@ -1,0 +1,228 @@
+{
+  "report_id": "lft_004",
+  "report_type": "lft",
+  "lab_key": "D",
+  "lab_name": "NORTHGATE MEDICAL LAB & COLLECTION CENTRE",
+  "layout": "mono",
+  "generator_scenario": "isolated_indirect_hyperbilirubinemia",
+  "patient": {
+    "name": "Bilal Iqbal",
+    "age": 47,
+    "sex": "M",
+    "mr_no": "MR-479430",
+    "referred_by": "Dr. Faisal Javed"
+  },
+  "sample_id": "D23-41891",
+  "collected": "26-Oct-2026 13:33",
+  "reported": "27-Oct-2026 04:18",
+  "title": "LIVER FUNCTION TESTS (LFT)",
+  "specimen": "Serum",
+  "note": "Interpret liver enzymes together with clinical history and imaging where needed.",
+  "tests": [
+    {
+      "order": 0,
+      "section": "",
+      "std_name": "bilirubin_total",
+      "name_printed": "BILIRUBIN TOTAL",
+      "value_printed": "2.55",
+      "unit_printed": "mg/dL",
+      "ref_printed": "0.10-1.20",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 2.55,
+      "unit_std": "mg/dL",
+      "ref_low_std": 0.1,
+      "ref_high_std": 1.2,
+      "flag": "H"
+    },
+    {
+      "order": 1,
+      "section": "",
+      "std_name": "bilirubin_direct",
+      "name_printed": "BILIRUBIN DIRECT",
+      "value_printed": "0.18",
+      "unit_printed": "mg/dL",
+      "ref_printed": "0.00-0.30",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 0.18,
+      "unit_std": "mg/dL",
+      "ref_low_std": 0.0,
+      "ref_high_std": 0.3,
+      "flag": ""
+    },
+    {
+      "order": 2,
+      "section": "",
+      "std_name": "alt",
+      "name_printed": "SGPT/ALT",
+      "value_printed": "10",
+      "unit_printed": "U/L",
+      "ref_printed": "0-40",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 10.0,
+      "unit_std": "U/L",
+      "ref_low_std": 0,
+      "ref_high_std": 40,
+      "flag": ""
+    },
+    {
+      "order": 3,
+      "section": "",
+      "std_name": "ast",
+      "name_printed": "SGOT/AST",
+      "value_printed": "34",
+      "unit_printed": "U/L",
+      "ref_printed": "0-40",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 34.0,
+      "unit_std": "U/L",
+      "ref_low_std": 0,
+      "ref_high_std": 40,
+      "flag": ""
+    },
+    {
+      "order": 4,
+      "section": "",
+      "std_name": "alp",
+      "name_printed": "ALK PHOS",
+      "value_printed": "82",
+      "unit_printed": "U/L",
+      "ref_printed": "40-129",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 82.0,
+      "unit_std": "U/L",
+      "ref_low_std": 40,
+      "ref_high_std": 129,
+      "flag": ""
+    },
+    {
+      "order": 5,
+      "section": "",
+      "std_name": "ggt",
+      "name_printed": "GGT",
+      "value_printed": "42",
+      "unit_printed": "U/L",
+      "ref_printed": "8-61",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 42.0,
+      "unit_std": "U/L",
+      "ref_low_std": 8,
+      "ref_high_std": 61,
+      "flag": ""
+    },
+    {
+      "order": 6,
+      "section": "",
+      "std_name": "total_protein",
+      "name_printed": "TOTAL PROTEIN",
+      "value_printed": "8.0",
+      "unit_printed": "g/dL",
+      "ref_printed": "6.4-8.3",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 8.0,
+      "unit_std": "g/dL",
+      "ref_low_std": 6.4,
+      "ref_high_std": 8.3,
+      "flag": ""
+    },
+    {
+      "order": 7,
+      "section": "",
+      "std_name": "albumin",
+      "name_printed": "ALBUMIN",
+      "value_printed": "4.2",
+      "unit_printed": "g/dL",
+      "ref_printed": "3.5-5.2",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 4.2,
+      "unit_std": "g/dL",
+      "ref_low_std": 3.5,
+      "ref_high_std": 5.2,
+      "flag": ""
+    },
+    {
+      "order": 8,
+      "section": "",
+      "std_name": "globulin",
+      "name_printed": "GLOBULIN",
+      "value_printed": "3.8",
+      "unit_printed": "g/dL",
+      "ref_printed": "2.0-3.5",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 3.8,
+      "unit_std": "g/dL",
+      "ref_low_std": 2.0,
+      "ref_high_std": 3.5,
+      "flag": "H"
+    }
+  ],
+  "scan_meta": {
+    "rotation_deg": -0.23,
+    "page_corners": [
+      [
+        3.5,
+        -2.5
+      ],
+      [
+        1244.5,
+        2.5
+      ],
+      [
+        1237.5,
+        1756.5
+      ],
+      [
+        -3.5,
+        1751.5
+      ]
+    ]
+  },
+  "photo_meta": {
+    "level": "medium",
+    "curl_px": 6.5,
+    "rotation_deg": 5.79,
+    "jpeg_quality": 80,
+    "page_corners": [
+      [
+        318.6,
+        204.6
+      ],
+      [
+        1584.7,
+        335.5
+      ],
+      [
+        1407.7,
+        2071.5
+      ],
+      [
+        142.7,
+        1927.3
+      ]
+    ],
+    "note": "page_corners = approx. corners of the paper in this photo (order: top-left, top-right, bottom-right, bottom-left)"
+  },
+  "files": {
+    "pdf": "pdf/lft_004.pdf",
+    "scan": "scan/lft_004_scan.jpg",
+    "photo": "photo/lft_004_photo.jpg"
+  },
+  "synthetic": true
+}

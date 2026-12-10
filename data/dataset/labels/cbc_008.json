@@ -1,0 +1,296 @@
+{
+  "report_id": "cbc_008",
+  "report_type": "cbc",
+  "lab_key": "D",
+  "lab_name": "NORTHGATE MEDICAL LAB & COLLECTION CENTRE",
+  "layout": "mono",
+  "generator_scenario": "thrombocytopenia_pattern",
+  "patient": {
+    "name": "Fatima Siddiqui",
+    "age": 36,
+    "sex": "F",
+    "mr_no": "MR-256226",
+    "referred_by": "Dr. Shoaib Butt"
+  },
+  "sample_id": "D19-17816",
+  "collected": "01-Jun-2026 18:12",
+  "reported": "02-Jun-2026 19:07",
+  "title": "COMPLETE BLOOD COUNT (CBC)",
+  "specimen": "Whole Blood (EDTA)",
+  "note": "Results relate only to the sample received. Please correlate clinically.",
+  "tests": [
+    {
+      "order": 0,
+      "section": "Haematology",
+      "std_name": "hemoglobin",
+      "name_printed": "HB",
+      "value_printed": "13.6",
+      "unit_printed": "g/dL",
+      "ref_printed": "12.0-15.5",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 13.6,
+      "unit_std": "g/dL",
+      "ref_low_std": 12.0,
+      "ref_high_std": 15.5,
+      "flag": ""
+    },
+    {
+      "order": 1,
+      "section": "Haematology",
+      "std_name": "rbc",
+      "name_printed": "RBC",
+      "value_printed": "4.27",
+      "unit_printed": "10^12/L",
+      "ref_printed": "4.00-5.20",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 4.27,
+      "unit_std": "10^6/uL",
+      "ref_low_std": 4.0,
+      "ref_high_std": 5.2,
+      "flag": ""
+    },
+    {
+      "order": 2,
+      "section": "Haematology",
+      "std_name": "hct",
+      "name_printed": "PCV",
+      "value_printed": "39.6",
+      "unit_printed": "%",
+      "ref_printed": "36.0-46.0",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 39.6,
+      "unit_std": "%",
+      "ref_low_std": 36.0,
+      "ref_high_std": 46.0,
+      "flag": ""
+    },
+    {
+      "order": 3,
+      "section": "Haematology",
+      "std_name": "mcv",
+      "name_printed": "MCV",
+      "value_printed": "92.8",
+      "unit_printed": "fL",
+      "ref_printed": "80.0-100.0",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 92.8,
+      "unit_std": "fL",
+      "ref_low_std": 80.0,
+      "ref_high_std": 100.0,
+      "flag": ""
+    },
+    {
+      "order": 4,
+      "section": "Haematology",
+      "std_name": "mch",
+      "name_printed": "MCH",
+      "value_printed": "31.9",
+      "unit_printed": "pg",
+      "ref_printed": "27.0-33.0",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 31.9,
+      "unit_std": "pg",
+      "ref_low_std": 27.0,
+      "ref_high_std": 33.0,
+      "flag": ""
+    },
+    {
+      "order": 5,
+      "section": "Haematology",
+      "std_name": "mchc",
+      "name_printed": "MCHC",
+      "value_printed": "34.4",
+      "unit_printed": "g/dL",
+      "ref_printed": "32.0-36.0",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 34.4,
+      "unit_std": "g/dL",
+      "ref_low_std": 32.0,
+      "ref_high_std": 36.0,
+      "flag": ""
+    },
+    {
+      "order": 6,
+      "section": "Haematology",
+      "std_name": "wbc",
+      "name_printed": "TLC",
+      "value_printed": "8.2",
+      "unit_printed": "10^9/L",
+      "ref_printed": "4.0-11.0",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 8.17,
+      "unit_std": "10^3/uL",
+      "ref_low_std": 4.0,
+      "ref_high_std": 11.0,
+      "flag": ""
+    },
+    {
+      "order": 7,
+      "section": "Haematology",
+      "std_name": "platelets",
+      "name_printed": "PLATELET COUNT",
+      "value_printed": "91",
+      "unit_printed": "10^9/L",
+      "ref_printed": "150-450",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 91.0,
+      "unit_std": "10^3/uL",
+      "ref_low_std": 150,
+      "ref_high_std": 450,
+      "flag": "L"
+    },
+    {
+      "order": 8,
+      "section": "Differential Leucocyte Count",
+      "std_name": "neutrophils",
+      "name_printed": "NEUTROPHILS",
+      "value_printed": "64",
+      "unit_printed": "%",
+      "ref_printed": "40-75",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 64.0,
+      "unit_std": "%",
+      "ref_low_std": 40,
+      "ref_high_std": 75,
+      "flag": ""
+    },
+    {
+      "order": 9,
+      "section": "Differential Leucocyte Count",
+      "std_name": "lymphocytes",
+      "name_printed": "LYMPHOCYTES",
+      "value_printed": "27",
+      "unit_printed": "%",
+      "ref_printed": "20-45",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 27.0,
+      "unit_std": "%",
+      "ref_low_std": 20,
+      "ref_high_std": 45,
+      "flag": ""
+    },
+    {
+      "order": 10,
+      "section": "Differential Leucocyte Count",
+      "std_name": "monocytes",
+      "name_printed": "MONOCYTES",
+      "value_printed": "5",
+      "unit_printed": "%",
+      "ref_printed": "2-10",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 5.0,
+      "unit_std": "%",
+      "ref_low_std": 2,
+      "ref_high_std": 10,
+      "flag": ""
+    },
+    {
+      "order": 11,
+      "section": "Differential Leucocyte Count",
+      "std_name": "eosinophils",
+      "name_printed": "EOSINOPHILS",
+      "value_printed": "3",
+      "unit_printed": "%",
+      "ref_printed": "1-6",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 3.0,
+      "unit_std": "%",
+      "ref_low_std": 1,
+      "ref_high_std": 6,
+      "flag": ""
+    },
+    {
+      "order": 12,
+      "section": "Differential Leucocyte Count",
+      "std_name": "basophils",
+      "name_printed": "BASOPHILS",
+      "value_printed": "1",
+      "unit_printed": "%",
+      "ref_printed": "0-1",
+      "result_text": null,
+      "result_positive": null,
+      "index_value": null,
+      "value_std": 1.0,
+      "unit_std": "%",
+      "ref_low_std": 0,
+      "ref_high_std": 1,
+      "flag": ""
+    }
+  ],
+  "scan_meta": {
+    "rotation_deg": -1.2,
+    "page_corners": [
+      [
+        18.5,
+        -12.800000190734863
+      ],
+      [
+        1259.300048828125,
+        13.199999809265137
+      ],
+      [
+        1222.5,
+        1766.800048828125
+      ],
+      [
+        -18.299999237060547,
+        1740.800048828125
+      ]
+    ]
+  },
+  "photo_meta": {
+    "level": "medium",
+    "curl_px": 6.9,
+    "rotation_deg": 5.36,
+    "jpeg_quality": 74,
+    "page_corners": [
+      [
+        373.6,
+        78.5
+      ],
+      [
+        1544.6,
+        250.9
+      ],
+      [
+        1338.8,
+        1887.2
+      ],
+      [
+        184.2,
+        1820.8
+      ]
+    ],
+    "note": "page_corners = approx. corners of the paper in this photo (order: top-left, top-right, bottom-right, bottom-left)"
+  },
+  "files": {
+    "pdf": "pdf/cbc_008.pdf",
+    "scan": "scan/cbc_008_scan.jpg",
+    "photo": "photo/cbc_008_photo.jpg"
+  },
+  "synthetic": true
+}
