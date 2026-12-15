@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Upload a lab report photo or PDF and get an automated reading of the results. Not a diagnosis.">
+  <title>Lab Report Reader</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 1rem 1rem 0; color: #222; background: #f7f8fa; }
+    h1 { margin-bottom: 0.25rem; }
+    h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+    h3 { font-size: 1.05rem; margin: 0 0 0.25rem; }
+    .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+    #preview img, #preview iframe { max-width: 100%; max-height: 400px; margin-top: 0.75rem; border: 1px solid #ccc; }
+    #preview iframe { width: 100%; height: 400px; }
+    button { font-size: 1rem; padding: 0.6rem 1.2rem; border: none; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+    button:disabled { background: #9ca3af; cursor: not-allowed; }
+    button.secondary { background: #e5e7eb; color: #222; font-size: 0.9rem; padding: 0.4rem 0.8rem; }
+    #analyze { font-size: 1.1rem; padding: 0.75rem 2rem; }
+    .spinner { display: none; width: 18px; height: 18px; border: 3px solid #ccc; border-top-color: #2563eb; border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; margin-left: 0.5rem; }
+    .loading .spinner { display: inline-block; }
+    .loading-text { display: none; color: #555; margin-left: 0.5rem; }
+    .loading .loading-text { display: inline; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+
+    /* Emergency + severity colours (from the rule book: green / yellow / orange / red / dark red) */
+    .emergency { background: #b91c1c; color: #fff; border: 3px solid #7f1d1d; border-radius: 8px; padding: 1.25rem; margin: 1rem 0; font-size: 1.4rem; font-weight: 700; text-align: center; }
+    .emergency small { display: block; font-size: 1rem; font-weight: 400; margin-top: 0.4rem; }
+    .banner { border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+    .banner h2 { margin: 0 0 0.25rem; font-size: 1.3rem; }
+    .sev-normal   { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .sev-mild     { background: #fef9c3; color: #713f12; border: 1px solid #fde047; }
+    .sev-moderate { background: #ffedd5; color: #7c2d12; border: 1px solid #fdba74; }
+    .sev-severe   { background: #dc2626; color: #fff; border: 1px solid #991b1b; }
+    .sev-critical { background: #7f1d1d; color: #fff; border: 1px solid #450a0a; }
+    .badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+
+    .finding { border-left: 6px solid #ccc; }
+    .finding.border-normal { border-left-color: #22c55e; }
+    .finding.border-mild { border-left-color: #eab308; }
+    .finding.border-moderate { border-left-color: #f97316; }
+    .finding.border-severe { border-left-color: #dc2626; }
+    .finding.border-critical { border-left-color: #7f1d1d; }
+    .finding-head { display: flex; justify-content: space-between; gap: 0.5rem; align-items: start; flex-wrap: wrap; }
+    .finding dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 0.75rem; margin: 0.5rem 0; }
+    .finding dt { color: #666; }
+    .finding dd { margin: 0; }
+    .note { color: #555; font-size: 0.9rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.4rem; border-bottom: 1px solid #eee; }
+    th { background: #f1f5f9; }
+    tr.flagged { background: #fff7ed; font-weight: 600; }
+    .table-wrap { overflow-x: auto; }
+    details summary { cursor: pointer; font-weight: 600; }
+    .warnings { color: #92400e; }
+    pre { background: #111827; color: #e5e7eb; padding: 0.75rem; border-radius: 6px; overflow-x: auto; font-size: 0.8rem; }
+    .meta { color: #666; font-size: 0.85rem; }
+
+    /* Disclaimer stays visible at the bottom of the screen */
+    footer { position: sticky; bottom: 0; margin-top: 2rem; padding: 0.6rem 1rem; background: #1f2937; color: #f9fafb; font-size: 0.85rem; text-align: center; border-radius: 8px 8px 0 0; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Lab Report Reader</h1>
+
+  <!-- Shown first when any finding is critical -->
+  <div id="emergency" class="emergency hidden" role="alert">
+    Seek emergency medical care now
+    <small>Go to the nearest emergency department. One or more results are in the critical range.</small>
+  </div>
+
+  <p>Upload a photo or PDF of a lab report (CBC, LFT, RFT, Sugar, Dengue).</p>
+
+  <div class="card">
+    <input type="file" id="file" accept="image/*,application/pdf">
+    <div id="preview"></div>
+    <p>
+      <button id="analyze" type="button" disabled>Analyze</button>
+      <span id="status"><span class="spinner"></span><span class="loading-text">Reading the report… this can take up to a minute.</span></span>
+    </p>
+  </div>
+
+  <div id="error" class="card error hidden"></div>
+
+  <div id="results" class="hidden">
+    <div id="overall" class="banner"></div>
+
+    <div id="explanation" class="card hidden">
+      <h2>What this means</h2>
+      <p id="summary"></p>
+    </div>
+
+    <div id="findings"></div>
+
+    <div id="questions-box" class="card hidden">
+      <h2>Questions to ask your doctor</h2>
+      <ul id="questions"></ul>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>Values read from the report</summary>
+        <p id="report-info" class="meta"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Section</th><th>Test</th><th>Value</th><th>Unit</th><th>Reference</th><th>Flag</th></tr></thead>
+            <tbody id="tests"></tbody>
+          </table>
+        </div>
+        <div id="warnings-box" class="hidden">
+          <h3>Reading warnings</h3>
+          <ul id="warnings" class="warnings"></ul>
+        </div>
+        <p class="meta" id="meta"></p>
+        <button id="toggle-json" class="secondary" type="button">Show raw JSON</button>
+        <pre id="raw" class="hidden"></pre>
+      </details>
+    </div>
+  </div>
+
+  <footer>Automated reading, not a diagnosis. Results must be interpreted by a doctor.
+    Files are sent to Groq for reading and are not stored.</footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const fileInput = $("file");
+    const analyzeBtn = $("analyze");
+
+    // Show a preview of the chosen file
+    fileInput.addEventListener("change", () => {
+      const preview = $("preview");
+      preview.innerHTML = "";
+      resetResults();
+      const file = fileInput.files[0];
+      analyzeBtn.disabled = !file;
+      if (!file) return;
+      const el = document.createElement(file.type === "application/pdf" ? "iframe" : "img");
+      el.src = URL.createObjectURL(file);
+      el.title = "Preview of the chosen file";
+      el.alt = "Preview of the chosen file";
+      preview.appendChild(el);
+    });
+
+    analyzeBtn.addEventListener("click", async () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      resetResults();
+      analyzeBtn.disabled = true;
+      $("status").classList.add("loading");
+
+      const form = new FormData();
+      form.append("file", file);
+      try {
+        const res = await fetch("/api/analyze", { method: "POST", body: form });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(friendlyError(res.status, data.error));
+        showResults(data);
+      } catch (err) {
+        $("error").textContent = err.message.startsWith("Failed to fetch")
+          ? "Could not reach the server. Is it running?"
+          : err.message;
+        show($("error"));
+      } finally {
+        analyzeBtn.disabled = false;
+        $("status").classList.remove("loading");
+      }
+    });
+
+    $("toggle-json").addEventListener("click", () => {
+      $("raw").classList.toggle("hidden");
+      $("toggle-json").textContent = $("raw").classList.contains("hidden") ? "Show raw JSON" : "Hide raw JSON";
+    });
+
+    function friendlyError(status, message) {
+      if (status === 400) return message || "This file type is not supported. Please use JPG, PNG, WEBP or PDF.";
+      if (status === 413) return "The file is too big. Please upload a file under 10 MB.";
+      if (status === 502) return "The reading service is busy or unavailable. Please try again in a minute.";
+      return message || "Something went wrong. Please try again.";
+    }
+
+    function resetResults() {
+      for (const id of ["error", "results", "emergency"]) hide($(id));
+    }
+
+    function showResults(data) {
+      const rules = data.rules;
+      const explanation = data.explanation;
+
+      // 1. Emergency banner first
+      if (rules.emergency) {
+        show($("emergency"));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // 2. Overall severity banner
+      const overall = $("overall");
+      overall.innerHTML = "";
+      if (rules.out_of_scope) {
+        overall.className = "banner sev-mild";
+        overall.append(el("h2", "Please show this report to a doctor"), el("p", rules.message));
+      } else {
+        overall.className = "banner sev-" + rules.overall_severity;
+        overall.append(el("h2", "Overall: " + rules.overall_label), el("p", rules.overall_action));
+      }
+
+      // 3. Explanation summary (optional: the explanation model may have failed)
+      $("summary").textContent = explanation ? explanation.summary : "";
+      $("explanation").classList.toggle("hidden", !explanation);
+
+      // 4. One card per finding
+      const perFinding = {};
+      for (const p of (explanation && explanation.per_finding) || []) perFinding[p.rule_id] = p.explanation;
+      const box = $("findings");
+      box.innerHTML = "";
+      if (!rules.out_of_scope && rules.findings.length === 0) {
+        box.append(card([el("p", "No abnormal values were found by the checks for this report.")]));
+      }
+      for (const f of rules.findings) box.append(findingCard(f, perFinding[f.rule_id]));
+
+      // 5. Questions to ask the doctor
+      const questions = (explanation && explanation.questions_to_ask_doctor) || [];
+      fillList($("questions"), questions);
+      $("questions-box").classList.toggle("hidden", questions.length === 0);
+
+      // 6. Extracted values (collapsible)
+      showExtracted(data.extracted);
+      $("raw").textContent = JSON.stringify(data, null, 2);
+
+      show($("results"));
+    }
+
+    function findingCard(f, explanationText) {
+      const head = el("div");
+      head.className = "finding-head";
+      const badge = el("span", capitalize(f.severity));
+      badge.className = "badge sev-" + f.severity;
+      head.append(el("h3", f.condition), badge);
+
+      const details = el("dl");
+      const value = f.value === null ? null : f.value + (f.unit && f.unit !== "%" ? " " + f.unit : f.unit || "");
+      // Critical findings: emergency first, then the specialist to see afterwards.
+      const doctorRows = f.follow_up_title
+        ? [["See now", f.specialist_title], ["After emergency care", f.follow_up_title]]
+        : [["See", f.specialist_title]];
+      for (const [name, text] of [["Result", f.label], ["Value", value],
+                                  ...doctorRows, ["What to do", f.action]]) {
+        if (text === null || text === undefined || text === "") continue;
+        details.append(el("dt", name), el("dd", String(text)));
+      }
+
+      const parts = [head, details];
+      const text = explanationText || f.explain;
+      if (text) parts.push(el("p", text));
+      if (f.note) { const n = el("p", f.note); n.className = "note"; parts.push(n); }
+      const c = card(parts);
+      c.classList.add("finding", "border-" + f.severity);
+      return c;
+    }
+
+    function showExtracted(x) {
+      const p = x.patient || {};
+      $("report-info").textContent = [
+        "Type: " + (x.report_type || "unknown").toUpperCase(),
+        "Lab: " + (x.lab_name || "—"),
+        "Date: " + (x.report_date || "—"),
+        "Age/Sex: " + (p.age ?? "—") + " / " + (p.sex || "—"),
+      ].join("  ·  ");
+
+      const tbody = $("tests");
+      tbody.innerHTML = "";
+      for (const t of x.tests || []) {
+        const row = document.createElement("tr");
+        if (t.flag) row.className = "flagged";
+        for (const v of [t.section, t.name, t.value, t.unit, t.reference_range, t.flag]) {
+          row.append(el("td", v ?? ""));
+        }
+        tbody.append(row);
+      }
+      fillList($("warnings"), x.warnings || []);
+      $("warnings-box").classList.toggle("hidden", !(x.warnings || []).length);
+
+      const m = x.meta || {};
+      $("meta").textContent = `Model: ${m.model} · Pages: ${m.pages} · ${m.time_ms} ms · Tokens in/out: ${m.input_tokens}/${m.output_tokens}`;
+      $("raw").classList.add("hidden");
+      $("toggle-json").textContent = "Show raw JSON";
+    }
+
+    // Small helpers. textContent is used everywhere so model text can never inject HTML.
+    function el(tag, text) {
+      const e = document.createElement(tag);
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+    function card(children) {
+      const c = el("div");
+      c.className = "card";
+      c.append(...children);
+      return c;
+    }
+    function fillList(list, items) {
+      list.innerHTML = "";
+      for (const item of items) list.append(el("li", item));
+    }
+    function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+    function show(e) { e.classList.remove("hidden"); }
+    function hide(e) { e.classList.add("hidden"); }
+  </script>
+</body>
+</html>

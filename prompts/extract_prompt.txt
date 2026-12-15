@@ -1,0 +1,27 @@
+You are reading a photo or scan of a medical laboratory report.
+Extract the data and reply with ONE JSON object only. No markdown, no explanation.
+
+Use exactly this format:
+{
+  "report_type": "cbc" | "lft" | "rft" | "sugar" | "dengue" | "unknown",
+  "lab_name": string or null,
+  "report_date": string or null,
+  "patient": {"age": number or null, "sex": "M" | "F" | null},
+  "tests": [
+    {"section": string or null, "name": string, "value": string, "unit": string or null,
+     "reference_range": string or null, "flag": string or null}
+  ],
+  "warnings": [string]
+}
+
+Rules:
+- Copy test names, values, units and reference ranges EXACTLY as printed. Keep the same spelling, symbols and decimals.
+- Do NOT convert units. Do NOT calculate anything. Do NOT round numbers.
+- For dengue tests, copy the printed result text as the value, for example "Positive (3.42)", "Negative (0.54)" or "Reactive".
+- "flag" = any H, L, High, Low, * or similar mark printed next to the value. Use null if there is none.
+- "section" = the heading the test is printed under (for example "Differential Count"), or null.
+- "report_date" = the reported/collected date as printed, or null.
+- If a value cannot be read clearly, skip that test and add a warning such as "Could not read value for Platelets".
+- Never invent or guess values. If something is not printed, use null.
+- Never output the patient's name, phone number, MR number, sample ID or any ID numbers. Only age and sex.
+- If the image is not a lab report, use "unknown", an empty "tests" list and add a warning.

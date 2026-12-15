@@ -1,0 +1,174 @@
+# Printed test name -> standard name used by the rule book.
+# Built from data/dataset/answer_key.csv (name_printed -> std_name), plus a few common spellings.
+# Matching ignores case, dots and extra spaces, so 'S.G.P.T.' and 'sgpt' are the same.
+
+ag_ratio:
+  - "A/G Ratio"
+  - "A:G"
+  - "Alb/Glob Ratio"
+albumin:
+  - "ALBUMIN"
+  - "Serum Albumin"
+alp:
+  - "ALK PHOS"
+  - "Alk. Phosphatase"
+  - "Alkaline Phosphatase"
+  - "ALP"
+alt:
+  - "ALT"
+  - "ALT (SGPT)"
+  - "S.G.P.T."
+  - "SGPT"
+  - "SGPT/ALT"
+ast:
+  - "AST"
+  - "AST (SGOT)"
+  - "S.G.O.T."
+  - "SGOT"
+  - "SGOT/AST"
+basophils:
+  - "BAS%"
+  - "Basophils"
+bilirubin_direct:
+  - "Bilirubin Direct"
+  - "Conjugated Bilirubin"
+  - "D. Bilirubin"
+  - "Direct Bilirubin"
+bilirubin_indirect:
+  - "Bilirubin Indirect"
+  - "I. Bilirubin"
+  - "Indirect Bilirubin"
+  - "Unconjugated Bilirubin"
+bilirubin_total:
+  - "Bilirubin Total"
+  - "Serum Bilirubin (Total)"
+  - "T. Bilirubin"
+  - "Total Bilirubin"
+bun:
+  - "Blood Urea Nitrogen"
+  - "BUN"
+chloride:
+  - "CHLORIDE"
+  - "Chloride (Cl-)"
+  - "Cl"
+  - "Serum Chloride"
+creatinine:
+  - "Creatinine"
+  - "Serum Creatinine"
+dengue_igg:
+  - "DENGUE IGG"
+  - "Dengue IgG (ICT)"
+  - "Dengue IgG Antibody (ELISA)"
+  - "DENV IgG"
+dengue_igm:
+  - "DENGUE IGM"
+  - "Dengue IgM (ICT)"
+  - "Dengue IgM Antibody (ELISA)"
+  - "DENV IgM"
+dengue_ns1:
+  - "Dengue NS1 Ag (ICT)"
+  - "DENGUE NS1 ANTIGEN"
+  - "Dengue NS1 Antigen (ELISA)"
+  - "DENV NS1 Ag"
+egfr:
+  - "eGFR"
+  - "eGFR (CKD-EPI 2021)"
+eosinophils:
+  - "EOS%"
+  - "Eosinophils"
+ggt:
+  - "Gamma GT"
+  - "GGT"
+globulin:
+  - "Globulin"
+glucose_fasting:
+  - "Fasting Blood Sugar"
+  - "Fasting Glucose"
+  - "FASTING SUGAR"
+  - "FBS"
+  - "Glucose Fasting"
+glucose_random:
+  - "Blood Sugar Random (BSR)"
+  - "Glucose Random"
+  - "Random Blood Sugar"
+  - "Random Glucose"
+  - "RANDOM SUGAR"
+  - "RBS"
+  - "RPG"
+hba1c:
+  - "Glycated Haemoglobin (HbA1c)"
+  - "HBA1C"
+hct:
+  - "Haematocrit"
+  - "HCT"
+  - "Hematocrit"
+  - "Hematocrit (HCT)"
+  - "Packed Cell Volume (PCV)"
+  - "PCV"
+hemoglobin:
+  - "Haemoglobin"
+  - "Haemoglobin (Hb)"
+  - "Hb"
+  - "Hemoglobin"
+  - "Hgb"
+lymphocytes:
+  - "LYM%"
+  - "Lymphocytes"
+mch:
+  - "MCH"
+  - "Mean Corpuscular Hb"
+mchc:
+  - "MCHC"
+  - "Mean Corp. Hb Conc."
+mcv:
+  - "MCV"
+  - "Mean Corpuscular Volume"
+monocytes:
+  - "MON%"
+  - "MONOCYTES"
+neutrophils:
+  - "NEU%"
+  - "NEUTROPHILS"
+  - "Polymorphs"
+platelets:
+  - "Platelet"
+  - "PLATELET COUNT"
+  - "Platelets"
+  - "PLT"
+potassium:
+  - "K"
+  - "POTASSIUM"
+  - "Potassium (K+)"
+  - "Serum Potassium"
+rbc:
+  - "RBC"
+  - "RBC Count"
+  - "Red Blood Cells"
+  - "Total R.B.C."
+rdw:
+  - "RDW"
+  - "RDW-CV"
+  - "Red Cell Distribution Width"
+sodium:
+  - "Na"
+  - "Serum Sodium"
+  - "SODIUM"
+  - "Sodium (Na+)"
+total_protein:
+  - "T. Protein"
+  - "Total Protein"
+  - "Total Proteins"
+urea:
+  - "Blood Urea"
+  - "Urea"
+uric_acid:
+  - "Serum Uric Acid"
+  - "Urate"
+  - "Uric Acid"
+wbc:
+  - "TLC"
+  - "Total Leucocyte Count (TLC)"
+  - "Total WBC Count"
+  - "WBC"
+  - "WBC Count"
+  - "White Blood Cells"
