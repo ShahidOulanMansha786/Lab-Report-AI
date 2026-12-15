@@ -93,6 +93,9 @@ specialists:
 # Default rule of thumb when a rule does not name a specialist:
 #   mild -> gp, moderate -> gp or internal_medicine, severe -> the organ
 #   specialist, critical -> emergency.
+#
+# follow_up (critical bands only): the specialist to see AFTER emergency care.
+# Like every threshold here, these choices must be checked by a doctor.
 
 # -----------------------------------------------------------------------------
 # Derived values (compute before running rules)
@@ -121,7 +124,7 @@ rules:
     condition: Anemia (low hemoglobin)
     explain: Hemoglobin carries oxygen in the blood. Low levels can cause tiredness, weakness and shortness of breath.
     bands:
-      - {lt: 7.0,  severity: critical, specialist: emergency}
+      - {lt: 7.0,  severity: critical, specialist: emergency, follow_up: hematologist}
       - {lt: 8.0,  severity: severe,   specialist: hematologist, label: Severe anemia}
       - {lt: 11.0, severity: moderate, specialist: internal_medicine, label: Moderate anemia}
       - {below_ref: true, severity: mild, specialist: gp, label: Mild anemia}
@@ -133,7 +136,7 @@ rules:
     condition: High hemoglobin
     explain: Hemoglobin above normal can be due to dehydration, smoking or living at altitude, and sometimes a bone-marrow condition.
     bands:
-      - {gt: 20.0, severity: critical, specialist: emergency}
+      - {gt: 20.0, severity: critical, specialist: emergency, follow_up: hematologist}
       - {gt: 18.5, sex: M, severity: moderate, specialist: hematologist}
       - {gt: 16.5, sex: F, severity: moderate, specialist: hematologist}
       - {above_ref: true, severity: mild, specialist: gp}
@@ -145,7 +148,7 @@ rules:
     condition: High white blood cell count (leukocytosis)
     explain: White blood cells fight infection. A high count is most often due to infection or inflammation.
     bands:
-      - {gt: 50.0, severity: critical, specialist: emergency}
+      - {gt: 50.0, severity: critical, specialist: emergency, follow_up: hematologist}
       - {gt: 25.0, severity: severe,   specialist: hematologist}
       - {gt: 15.0, severity: moderate, specialist: internal_medicine}
       - {above_ref: true, severity: mild, specialist: gp}
@@ -157,7 +160,7 @@ rules:
     condition: Low white blood cell count (leukopenia)
     explain: A low white cell count can follow viral infections (including dengue) or some medicines, and can lower resistance to infection.
     bands:
-      - {lt: 1.0, severity: critical, specialist: emergency}
+      - {lt: 1.0, severity: critical, specialist: emergency, follow_up: hematologist}
       - {lt: 2.0, severity: severe,   specialist: hematologist}
       - {lt: 3.0, severity: moderate, specialist: internal_medicine}
       - {below_ref: true, severity: mild, specialist: gp}
@@ -169,7 +172,7 @@ rules:
     condition: Low neutrophils (neutropenia)
     explain: Neutrophils are the main infection-fighting white cells. Very low levels make serious infections more likely.
     bands:
-      - {lt: 0.5, severity: critical, specialist: emergency, label: Severe neutropenia}
+      - {lt: 0.5, severity: critical, specialist: emergency, follow_up: hematologist, label: Severe neutropenia}
       - {lt: 1.0, severity: severe,   specialist: hematologist, label: Moderate neutropenia}
       - {lt: 1.5, severity: moderate, specialist: internal_medicine, label: Mild neutropenia}
 
@@ -180,7 +183,7 @@ rules:
     condition: Low platelets (thrombocytopenia)
     explain: Platelets help blood clot. Very low levels raise the risk of bleeding.
     bands:
-      - {lt: 20,  severity: critical, specialist: emergency}
+      - {lt: 20,  severity: critical, specialist: emergency, follow_up: hematologist}
       - {lt: 50,  severity: severe,   specialist: hematologist}
       - {lt: 100, severity: moderate, specialist: internal_medicine}
       - {below_ref: true, severity: mild, specialist: gp}
@@ -287,7 +290,7 @@ rules:
     condition: Reduced kidney filtration (low eGFR)
     explain: eGFR estimates how well the kidneys filter blood. Lower numbers mean the kidneys are filtering less.
     bands:
-      - {lt: 15, severity: critical, specialist: emergency,    label: "Very low kidney function (KDIGO G5)"}
+      - {lt: 15, severity: critical, specialist: emergency, follow_up: nephrologist,    label: "Very low kidney function (KDIGO G5)"}
       - {lt: 30, severity: severe,   specialist: nephrologist, label: "Severely reduced (KDIGO G4)"}
       - {lt: 45, severity: moderate, specialist: nephrologist, label: "Moderately reduced (KDIGO G3b)"}
       - {lt: 60, severity: mild,     specialist: gp,           label: "Mildly to moderately reduced (KDIGO G3a)"}
@@ -324,7 +327,7 @@ rules:
     explain: Potassium controls the heart rhythm. Very high levels can cause dangerous heart rhythm problems.
     caution: A delayed or damaged (hemolysed) blood sample can falsely raise potassium. A doctor may repeat the test.
     bands:
-      - {gte: 6.5, severity: critical, specialist: emergency}
+      - {gte: 6.5, severity: critical, specialist: emergency, follow_up: nephrologist}
       - {gte: 6.0, severity: severe,   specialist: nephrologist}
       - {gte: 5.6, severity: moderate, specialist: internal_medicine}
       - {above_ref: true, severity: mild, specialist: gp}
@@ -336,7 +339,7 @@ rules:
     condition: Low potassium (hypokalemia)
     explain: Low potassium can cause muscle weakness, cramps and heart rhythm problems.
     bands:
-      - {lt: 2.5, severity: critical, specialist: emergency}
+      - {lt: 2.5, severity: critical, specialist: emergency, follow_up: internal_medicine}
       - {lt: 3.0, severity: severe,   specialist: internal_medicine}
       - {below_ref: true, severity: moderate, specialist: gp}
 
@@ -348,7 +351,7 @@ rules:
     condition: Low sodium (hyponatremia)
     explain: Low sodium can cause headache, confusion and, when very low, seizures.
     bands:
-      - {lt: 120, severity: critical, specialist: emergency}
+      - {lt: 120, severity: critical, specialist: emergency, follow_up: internal_medicine}
       - {lt: 125, severity: severe,   specialist: internal_medicine}
       - {lt: 130, severity: moderate, specialist: internal_medicine}
       - {below_ref: true, severity: mild, specialist: gp}
@@ -360,7 +363,7 @@ rules:
     condition: High sodium (hypernatremia)
     explain: High sodium usually means the body is short of water.
     bands:
-      - {gte: 160, severity: critical, specialist: emergency}
+      - {gte: 160, severity: critical, specialist: emergency, follow_up: internal_medicine}
       - {gte: 155, severity: severe,   specialist: internal_medicine}
       - {gte: 150, severity: moderate, specialist: internal_medicine}
       - {above_ref: true, severity: mild, specialist: gp}
@@ -386,10 +389,10 @@ rules:
     unit: mg/dL
     condition: Fasting blood sugar
     bands:
-      - {lt: 40,   severity: critical, specialist: emergency,       label: Very low blood sugar (hypoglycemia)}
+      - {lt: 40,   severity: critical, specialist: emergency, follow_up: endocrinologist,       label: Very low blood sugar (hypoglycemia)}
       - {lt: 54,   severity: severe,   specialist: internal_medicine, label: Low blood sugar (hypoglycemia)}
       - {lt: 70,   severity: moderate, specialist: gp,              label: Slightly low blood sugar}
-      - {gte: 400, severity: critical, specialist: emergency,       label: Very high blood sugar}
+      - {gte: 400, severity: critical, specialist: emergency, follow_up: endocrinologist,       label: Very high blood sugar}
       - {gte: 250, severity: severe,   specialist: endocrinologist, label: High blood sugar - diabetes range}
       - {gte: 126, severity: moderate, specialist: endocrinologist, label: Diabetes range}
       - {gte: 100, severity: mild,     specialist: gp,              label: Prediabetes range (impaired fasting glucose)}
@@ -402,10 +405,10 @@ rules:
     unit: mg/dL
     condition: Random blood sugar
     bands:
-      - {lt: 40,   severity: critical, specialist: emergency,       label: Very low blood sugar (hypoglycemia)}
+      - {lt: 40,   severity: critical, specialist: emergency, follow_up: endocrinologist,       label: Very low blood sugar (hypoglycemia)}
       - {lt: 54,   severity: severe,   specialist: internal_medicine, label: Low blood sugar (hypoglycemia)}
       - {lt: 70,   severity: moderate, specialist: gp,              label: Slightly low blood sugar}
-      - {gte: 400, severity: critical, specialist: emergency,       label: Very high blood sugar}
+      - {gte: 400, severity: critical, specialist: emergency, follow_up: endocrinologist,       label: Very high blood sugar}
       - {gte: 300, severity: severe,   specialist: endocrinologist, label: High blood sugar}
       - {gte: 200, severity: moderate, specialist: endocrinologist, label: Diabetes range if you have symptoms}
       - {gte: 140, severity: mild,     specialist: gp,              label: Above typical - a fasting sugar or HbA1c test is advised}
@@ -451,7 +454,7 @@ rules:
     unit: 10^3/uL
     condition: Low platelets in dengue
     bands:
-      - {lt: 20,  severity: critical, specialist: emergency}
+      - {lt: 20,  severity: critical, specialist: emergency, follow_up: internal_medicine}
       - {lt: 100, severity: severe,   specialist: internal_medicine, label: Platelets below 100,000 - close monitoring needed}
       - {below_ref: true, severity: moderate, specialist: internal_medicine}
 
@@ -516,6 +519,7 @@ patterns:
     condition: Dengue with severe liver involvement
     severity: critical
     specialist: emergency
+    follow_up: gastroenterologist
 
 # =============================================================================
 # Sources (for your report's references)
