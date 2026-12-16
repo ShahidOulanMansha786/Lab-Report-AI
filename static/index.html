@@ -4,152 +4,342 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Upload a lab report photo or PDF and get an automated reading of the results. Not a diagnosis.">
-  <title>Lab Report Reader</title>
+  <title>Lab Report AI</title>
+  <link rel="preload" href="/static/fonts/public-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 1rem 1rem 0; color: #222; background: #f7f8fa; }
-    h1 { margin-bottom: 0.25rem; }
-    h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
-    h3 { font-size: 1.05rem; margin: 0 0 0.25rem; }
-    .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
-    #preview img, #preview iframe { max-width: 100%; max-height: 400px; margin-top: 0.75rem; border: 1px solid #ccc; }
-    #preview iframe { width: 100%; height: 400px; }
-    button { font-size: 1rem; padding: 0.6rem 1.2rem; border: none; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
-    button:disabled { background: #9ca3af; cursor: not-allowed; }
-    button.secondary { background: #e5e7eb; color: #222; font-size: 0.9rem; padding: 0.4rem 0.8rem; }
-    #analyze { font-size: 1.1rem; padding: 0.75rem 2rem; }
-    .spinner { display: none; width: 18px; height: 18px; border: 3px solid #ccc; border-top-color: #2563eb; border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; margin-left: 0.5rem; }
-    .loading .spinner { display: inline-block; }
-    .loading-text { display: none; color: #555; margin-left: 0.5rem; }
-    .loading .loading-text { display: inline; }
+    @font-face { font-family: "Public Sans"; src: url("/static/fonts/public-sans-variable.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+    @font-face { font-family: "Barlow Condensed"; src: url("/static/fonts/barlow-condensed-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Barlow Condensed"; src: url("/static/fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+    :root {
+      /* The patient file: cobalt file board, white labels, ink */
+      --board: #1d4fa3;
+      --board-deep: #143a7b;
+      --board-ink: #e6edf9;          /* text on the board */
+      --ground: #e9eef6;
+      --paper: #ffffff;
+      --ink: #14213d;
+      --ink-soft: #4a5875;           /* secondary text on paper */
+      --rule: #d5dcea;
+      --stamp: #c8102e;
+
+      /* Severity scale from the rule book (plate background / plate text) */
+      --normal: #d4efdc;   --normal-ink: #0d4a22;   --normal-tab: #23703f;
+      --mild: #f7d84a;     --mild-ink: #3a2c00;     --mild-tab: #e2bd16;
+      --moderate: #f2913a; --moderate-ink: #2e1503; --moderate-tab: #e67a1c;
+      --severe: #c62828;   --severe-ink: #ffffff;   --severe-tab: #c62828;
+      --critical: #6d0f1c; --critical-ink: #ffffff; --critical-tab: #6d0f1c;
+
+      --ui: "Public Sans", system-ui, sans-serif;
+      --label: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --radius: 6px;
+      --shadow: 0 1px 2px rgba(20, 33, 61, .08), 0 8px 24px rgba(20, 33, 61, .10);
+      --wrap: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scrollbar-color: #9fb0cf var(--ground); }
+    body { margin: 0; font-family: var(--ui); font-size: 1rem; line-height: 1.55; color: var(--ink); background: var(--ground); font-variant-numeric: tabular-nums; }
+    ::selection { background: var(--board); color: #fff; }
+    a { color: var(--board); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--board); outline-offset: 2px; }
+    .cover :focus-visible { outline-color: #ffd84d; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
+    .hidden { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
+
+    /* ---------- Emergency strip: always first ---------- */
+    .emergency { background: var(--critical); color: #fff; }
+    .emergency .wrap { display: flex; gap: 1rem; align-items: center; padding-top: 1.1rem; padding-bottom: 1.1rem; }
+    .emergency svg { flex: none; width: 44px; height: 44px; }
+    .emergency strong { display: block; font-size: 1.75rem; font-weight: 800; letter-spacing: -.01em; }
+    .emergency span { color: #f7d9dd; }
+
+    /* ---------- The file cover (header) ---------- */
+    .cover { background: var(--board); color: var(--board-ink); padding: 1.75rem 0 2.5rem; }
+    .brand { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .brand h1 { font-family: var(--label); font-weight: 700; font-size: 2.1rem; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+    .brand p { margin: 0; max-width: 46ch; color: var(--board-ink); }
+
+    /* Intake slip: the upload form */
+    .slip { background: var(--paper); color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.25rem; display: grid; grid-template-columns: 1fr auto; gap: 1rem 1.25rem; align-items: center; }
+    .drop { position: relative; display: flex; align-items: center; gap: 1rem; min-height: 84px; padding: .9rem 1.1rem; border: 2px dashed #a9b8d6; border-radius: var(--radius); cursor: pointer; transition: border-color .2s, background-color .2s; }
+    .drop:hover, .drop.dragging { border-color: var(--board); background: #f3f6fc; }
+    .drop:focus-within { outline: 3px solid var(--board); outline-offset: 2px; }
+    .drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .drop-icon { flex: none; width: 52px; height: 52px; border-radius: var(--radius); background: #eaf0fb; display: grid; place-items: center; overflow: hidden; }
+    .drop-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .drop-icon svg { width: 26px; height: 26px; color: var(--board); }
+    .drop-text strong { display: block; font-weight: 700; }
+    .drop-text span { color: var(--ink-soft); font-size: .95rem; }
+
+    .btn { font: inherit; font-weight: 700; font-size: 1.05rem; border: 0; border-radius: var(--radius); padding: .95rem 2.1rem; cursor: pointer; background: var(--board); color: #fff; transition: background-color .15s, transform .15s; min-height: 52px; }
+    .btn:hover:not(:disabled) { background: var(--board-deep); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { background: #b8c3d8; color: #eef2f9; cursor: not-allowed; }
+    .btn .spin { display: none; width: 16px; height: 16px; margin-right: .55rem; vertical-align: -2px; border: 2px solid rgba(255,255,255,.45); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+    .btn.busy .spin { display: inline-block; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .error { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+    .slip-note { grid-column: 1 / -1; margin: 0; color: var(--ink-soft); font-size: .92rem; }
+    .error { grid-column: 1 / -1; margin: 0; padding: .8rem 1rem; border-radius: var(--radius); background: #fdecee; color: #8a1023; font-weight: 600; }
 
-    /* Emergency + severity colours (from the rule book: green / yellow / orange / red / dark red) */
-    .emergency { background: #b91c1c; color: #fff; border: 3px solid #7f1d1d; border-radius: 8px; padding: 1.25rem; margin: 1rem 0; font-size: 1.4rem; font-weight: 700; text-align: center; }
-    .emergency small { display: block; font-size: 1rem; font-weight: 400; margin-top: 0.4rem; }
-    .banner { border-radius: 8px; padding: 1rem; margin: 1rem 0; }
-    .banner h2 { margin: 0 0 0.25rem; font-size: 1.3rem; }
-    .sev-normal   { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
-    .sev-mild     { background: #fef9c3; color: #713f12; border: 1px solid #fde047; }
-    .sev-moderate { background: #ffedd5; color: #7c2d12; border: 1px solid #fdba74; }
-    .sev-severe   { background: #dc2626; color: #fff; border: 1px solid #991b1b; }
-    .sev-critical { background: #7f1d1d; color: #fff; border: 1px solid #450a0a; }
-    .badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+    /* ---------- Cover label: the four answers ---------- */
+    .label { position: relative; margin-top: 1.5rem; background: var(--paper); color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .label-meta { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding: .7rem 1.4rem; border-bottom: 1px solid var(--rule); font-family: var(--label); font-weight: 500; font-size: 1.05rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
+    .label-meta b { color: var(--ink); font-weight: 700; }
+    .fields { display: grid; grid-template-columns: 1.15fr .85fr 1fr 1.35fr; }
+    .field { padding: 1.2rem 1.4rem 1.4rem; border-right: 1px solid var(--rule); min-width: 0; }
+    .field:last-child { border-right: 0; }
+    /* One size for name and value: rank comes from case, weight and the reversed plate */
+    .field dt, .field dd { font-size: 1.3rem; line-height: 1.3; }
+    .field dt { font-family: var(--label); font-weight: 500; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); margin-bottom: .45rem; }
+    .field dd { margin: 0; font-weight: 750; overflow-wrap: anywhere; }
+    .field dd .sub { display: block; font-weight: 400; color: var(--ink-soft); margin-top: .2rem; }
+    .plate { display: inline-block; padding: .3rem .7rem; border-radius: 4px; font-weight: 800; }
+    .sev-none     { background: #e3e8f1;         color: var(--ink); }  /* not a severity: nothing was checked */
+    .sev-normal   { background: var(--normal);   color: var(--normal-ink); }
+    .sev-mild     { background: var(--mild);     color: var(--mild-ink); }
+    .sev-moderate { background: var(--moderate); color: var(--moderate-ink); }
+    .sev-severe   { background: var(--severe);   color: var(--severe-ink); }
+    .sev-critical { background: var(--critical); color: var(--critical-ink); }
+    .label-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding: .75rem 1.4rem; border-top: 1px solid var(--rule); background: #f6f8fc; border-radius: 0 0 var(--radius) var(--radius); color: var(--ink-soft); font-size: .92rem; }
+    .label-foot a { font-weight: 700; }
 
-    .finding { border-left: 6px solid #ccc; }
-    .finding.border-normal { border-left-color: #22c55e; }
-    .finding.border-mild { border-left-color: #eab308; }
-    .finding.border-moderate { border-left-color: #f97316; }
-    .finding.border-severe { border-left-color: #dc2626; }
-    .finding.border-critical { border-left-color: #7f1d1d; }
-    .finding-head { display: flex; justify-content: space-between; gap: 0.5rem; align-items: start; flex-wrap: wrap; }
-    .finding dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 0.75rem; margin: 0.5rem 0; }
-    .finding dt { color: #666; }
-    .finding dd { margin: 0; }
-    .note { color: #555; font-size: 0.9rem; }
+    /* Rubber stamp, only for emergencies */
+    .stamp { position: absolute; right: 1.6rem; top: -1.3rem; transform: rotate(-7deg); padding: .2rem .9rem; border: 4px double var(--stamp); border-radius: 6px; color: var(--stamp); background: rgba(255,255,255,.92); font-family: var(--label); font-weight: 700; font-size: 1.9rem; letter-spacing: .12em; text-transform: uppercase; pointer-events: none; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-    th, td { text-align: left; padding: 0.4rem; border-bottom: 1px solid #eee; }
-    th { background: #f1f5f9; }
-    tr.flagged { background: #fff7ed; font-weight: 600; }
+    /* Loading skeleton of the label */
+    .skeleton .field dd, .skeleton .label-meta span { display: block; height: 1.3rem; border-radius: 4px; background: linear-gradient(90deg, #e7ecf5 25%, #f4f7fb 50%, #e7ecf5 75%); background-size: 200% 100%; animation: shimmer 1.4s ease-in-out infinite; }
+    .skeleton .label-meta span { width: 18rem; height: 1rem; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    /* ---------- Below the cover ---------- */
+    main { padding: 2.5rem 0 4rem; }
+    section + section { margin-top: 2.75rem; }
+    main h2 { font-size: 1.45rem; font-weight: 750; margin-bottom: .9rem; letter-spacing: -.01em; }
+    .prose { max-width: 70ch; font-size: 1.08rem; margin: 0; }
+    .muted { color: var(--ink-soft); }
+
+    /* Finding sheets with an index tab on the right edge */
+    .sheets { display: grid; gap: 1rem; padding-right: 2.6rem; }
+    .sheet { position: relative; background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.3rem 1.5rem 1.4rem; }
+    .tab { position: absolute; top: .9rem; right: -2.6rem; width: 2.6rem; min-height: 7.5rem; padding: .7rem 0; border-radius: 0 var(--radius) var(--radius) 0; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; font-family: var(--label); font-weight: 700; font-size: 1.02rem; letter-spacing: .1em; text-transform: uppercase; color: #fff; box-shadow: 2px 3px 8px rgba(20,33,61,.12); }
+    .tab.t-normal { background: var(--normal-tab); }
+    .tab.t-mild { background: var(--mild-tab); color: var(--mild-ink); }
+    .tab.t-moderate { background: var(--moderate-tab); color: var(--moderate-ink); }
+    .tab.t-severe { background: var(--severe-tab); }
+    .tab.t-critical { background: var(--critical-tab); }
+    .sheet-head { display: flex; justify-content: space-between; align-items: start; gap: .75rem 1rem; flex-wrap: wrap; margin-bottom: .9rem; }
+    .sheet-head h3 { font-size: 1.2rem; font-weight: 750; }
+    .sheet-head .plate { font-size: .95rem; padding: .2rem .6rem; }
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem 1.5rem; margin: 0 0 1rem; padding: .9rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .facts dt { font-family: var(--label); font-weight: 500; font-size: 1rem; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); }
+    .facts dd { margin: .1rem 0 0; font-weight: 650; }
+    .sheet p { margin: .5rem 0 0; max-width: 72ch; }
+    .sheet .note { color: var(--ink-soft); font-size: .95rem; }
+
+    .questions { margin: 0; padding-left: 1.3rem; max-width: 70ch; font-size: 1.05rem; }
+    .questions li + li { margin-top: .45rem; }
+
+    details.raw { background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); }
+    details.raw summary { cursor: pointer; padding: 1rem 1.4rem; font-weight: 750; font-size: 1.15rem; list-style-position: inside; }
+    details.raw[open] summary { border-bottom: 1px solid var(--rule); }
+    .raw-body { padding: 1rem 1.4rem 1.4rem; }
     .table-wrap { overflow-x: auto; }
-    details summary { cursor: pointer; font-weight: 600; }
-    .warnings { color: #92400e; }
-    pre { background: #111827; color: #e5e7eb; padding: 0.75rem; border-radius: 6px; overflow-x: auto; font-size: 0.8rem; }
-    .meta { color: #666; font-size: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th { text-align: left; font-family: var(--label); font-weight: 500; font-size: 1rem; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); padding: .45rem .6rem; border-bottom: 2px solid var(--rule); }
+    td { padding: .45rem .6rem; border-bottom: 1px solid var(--rule); }
+    td.num { text-align: right; }
+    tr.flagged td { font-weight: 700; background: #fff6e8; }
+    .flag { display: inline-block; min-width: 1.6rem; text-align: center; border-radius: 3px; background: var(--ink); color: #fff; font-size: .8rem; padding: 0 .3rem; }
+    .warnings { color: #7a4b00; }
+    .btn-quiet { font: inherit; font-weight: 600; background: none; border: 1px solid var(--rule); border-radius: var(--radius); padding: .45rem .9rem; color: var(--ink); cursor: pointer; }
+    .btn-quiet:hover { border-color: var(--board); color: var(--board); }
+    pre { background: var(--ink); color: #dfe6f3; padding: 1rem; border-radius: var(--radius); overflow-x: auto; font-size: .8rem; }
 
-    /* Disclaimer stays visible at the bottom of the screen */
-    footer { position: sticky; bottom: 0; margin-top: 2rem; padding: 0.6rem 1rem; background: #1f2937; color: #f9fafb; font-size: 0.85rem; text-align: center; border-radius: 8px 8px 0 0; }
-    .hidden { display: none; }
+    /* Disclaimer: always visible */
+    footer { position: sticky; bottom: 0; z-index: 5; background: var(--ink); color: #e3e9f4; font-size: .9rem; }
+    footer .wrap { padding-top: .65rem; padding-bottom: .65rem; }
+    footer strong { color: #fff; }
+
+    /* The one authored moment: the label slides out of the file, the stamp lands */
+    @media (prefers-reduced-motion: no-preference) {
+      .label.reveal { animation: slide-out .45s cubic-bezier(.16, 1, .3, 1); }
+      .label.reveal .stamp { animation: stamp-in .35s .35s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+      @keyframes slide-out { from { transform: translateY(14px); opacity: .4; } }
+      @keyframes stamp-in { from { transform: rotate(-7deg) scale(1.5); opacity: 0; } }
+    }
+
+    /* ---------- Smaller screens ---------- */
+    @media (max-width: 900px) {
+      .fields { grid-template-columns: 1fr 1fr; }
+      .field:nth-child(2) { border-right: 0; }
+      .field:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+      .facts { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 1rem; }
+      .slip { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .fields { grid-template-columns: 1fr; }
+      .field { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .field:last-child { border-bottom: 0; }
+      .field dt, .field dd { font-size: 1.15rem; }
+      .stamp { font-size: 1.4rem; right: 1rem; }
+      .emergency strong { font-size: 1.35rem; }
+      /* Index tabs move to the top edge, like a folder tab */
+      .sheets { padding-right: 0; gap: 2.4rem; margin-top: 2rem; }
+      .tab { writing-mode: horizontal-tb; top: -1.9rem; right: 1rem; width: auto; min-height: 0; height: 1.9rem; padding: 0 .9rem; border-radius: var(--radius) var(--radius) 0 0; box-shadow: none; }
+      .facts { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <h1>Lab Report Reader</h1>
-
   <!-- Shown first when any finding is critical -->
   <div id="emergency" class="emergency hidden" role="alert">
-    Seek emergency medical care now
-    <small>Go to the nearest emergency department. One or more results are in the critical range.</small>
+    <div class="wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <div>
+        <strong>Seek emergency medical care now</strong>
+        <span>Go to the nearest emergency department. One or more results are in the critical range.</span>
+      </div>
+    </div>
   </div>
 
-  <p>Upload a photo or PDF of a lab report (CBC, LFT, RFT, Sugar, Dengue).</p>
+  <header class="cover">
+    <div class="wrap">
+      <div class="brand">
+        <h1>Lab Report AI</h1>
+        <p>Upload a CBC, LFT, RFT, sugar or dengue report. A fixed rule book judges the results; AI only explains them.</p>
+      </div>
 
-  <div class="card">
-    <input type="file" id="file" accept="image/*,application/pdf">
-    <div id="preview"></div>
-    <p>
-      <button id="analyze" type="button" disabled>Analyze</button>
-      <span id="status"><span class="spinner"></span><span class="loading-text">Reading the report… this can take up to a minute.</span></span>
-    </p>
-  </div>
+      <form class="slip" id="intake">
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/*,application/pdf">
+          <span class="drop-icon" id="drop-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg>
+          </span>
+          <span class="drop-text">
+            <strong id="drop-title">Choose a report, or drop it here</strong>
+            <span id="drop-hint">Photo or PDF, up to 10 MB. On a phone you can use the camera.</span>
+          </span>
+        </label>
+        <button class="btn" id="analyze" type="submit" disabled><span class="spin" aria-hidden="true"></span><span id="analyze-text">Analyze</span></button>
+        <p class="slip-note hidden" id="busy-note" aria-live="polite">Reading the report, checking the rule book, writing the explanation. This can take up to a minute.</p>
+        <p class="error hidden" id="error" role="alert"></p>
+      </form>
 
-  <div id="error" class="card error hidden"></div>
-
-  <div id="results" class="hidden">
-    <div id="overall" class="banner"></div>
-
-    <div id="explanation" class="card hidden">
-      <h2>What this means</h2>
-      <p id="summary"></p>
+      <!-- Cover label: Condition, Severity, Specialist, What to do -->
+      <section class="label hidden" id="label" aria-labelledby="label-title">
+        <h2 class="sr-only" id="label-title">Result</h2>
+        <div class="label-meta" id="label-meta"></div>
+        <dl class="fields">
+          <div class="field"><dt>Condition</dt><dd id="f-condition"></dd></div>
+          <div class="field"><dt>Severity</dt><dd id="f-severity"></dd></div>
+          <div class="field"><dt>Specialist</dt><dd id="f-specialist"></dd></div>
+          <div class="field"><dt>What to do</dt><dd id="f-action"></dd></div>
+        </dl>
+        <div class="label-foot">
+          <span>Condition, severity and specialist come from the rule book. The AI only writes the explanation.</span>
+          <a href="#findings" id="more-link"></a>
+        </div>
+        <div class="stamp hidden" id="stamp" aria-hidden="true">Emergency</div>
+      </section>
     </div>
+  </header>
 
-    <div id="findings"></div>
+  <main class="wrap hidden" id="results">
+    <section id="explanation" aria-labelledby="h-explain">
+      <h2 id="h-explain">What this means</h2>
+      <p class="prose" id="summary"></p>
+    </section>
 
-    <div id="questions-box" class="card hidden">
-      <h2>Questions to ask your doctor</h2>
-      <ul id="questions"></ul>
-    </div>
+    <section id="findings" aria-labelledby="h-findings">
+      <h2 id="h-findings">Findings</h2>
+      <div class="sheets" id="sheets"></div>
+    </section>
 
-    <div class="card">
-      <details>
+    <section id="questions-box" aria-labelledby="h-questions">
+      <h2 id="h-questions">Questions to ask your doctor</h2>
+      <ul class="questions" id="questions"></ul>
+    </section>
+
+    <section>
+      <details class="raw">
         <summary>Values read from the report</summary>
-        <p id="report-info" class="meta"></p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Section</th><th>Test</th><th>Value</th><th>Unit</th><th>Reference</th><th>Flag</th></tr></thead>
-            <tbody id="tests"></tbody>
-          </table>
+        <div class="raw-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Section</th><th>Test</th><th>Value</th><th>Unit</th><th>Reference</th><th>Flag</th></tr></thead>
+              <tbody id="tests"></tbody>
+            </table>
+          </div>
+          <div id="warnings-box" class="hidden">
+            <h3>Reading warnings</h3>
+            <ul id="warnings" class="warnings"></ul>
+          </div>
+          <p class="muted" id="meta"></p>
+          <button id="toggle-json" class="btn-quiet" type="button">Show raw JSON</button>
+          <pre id="raw" class="hidden"></pre>
         </div>
-        <div id="warnings-box" class="hidden">
-          <h3>Reading warnings</h3>
-          <ul id="warnings" class="warnings"></ul>
-        </div>
-        <p class="meta" id="meta"></p>
-        <button id="toggle-json" class="secondary" type="button">Show raw JSON</button>
-        <pre id="raw" class="hidden"></pre>
       </details>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <footer>Automated reading, not a diagnosis. Results must be interpreted by a doctor.
-    Files are sent to Groq for reading and are not stored.</footer>
+  <footer>
+    <div class="wrap"><strong>Automated reading, not a diagnosis.</strong> Results must be interpreted by a doctor.</div>
+  </footer>
 
   <script>
     const $ = (id) => document.getElementById(id);
     const fileInput = $("file");
     const analyzeBtn = $("analyze");
+    const SEVERITY_ORDER = ["normal", "mild", "moderate", "severe", "critical"];
+    // Short names for the index tabs
+    const TAB_NAMES = { emergency: "Emergency", hematologist: "Hematology", gastroenterologist: "Liver",
+      nephrologist: "Kidney", endocrinologist: "Diabetes", internal_medicine: "Medicine", gp: "GP" };
+    const DOC_ICON = $("drop-icon").innerHTML;
 
-    // Show a preview of the chosen file
-    fileInput.addEventListener("change", () => {
-      const preview = $("preview");
-      preview.innerHTML = "";
-      resetResults();
-      const file = fileInput.files[0];
-      analyzeBtn.disabled = !file;
-      if (!file) return;
-      const el = document.createElement(file.type === "application/pdf" ? "iframe" : "img");
-      el.src = URL.createObjectURL(file);
-      el.title = "Preview of the chosen file";
-      el.alt = "Preview of the chosen file";
-      preview.appendChild(el);
+    // ---------- Choosing a file ----------
+    fileInput.addEventListener("change", () => useFile(fileInput.files[0]));
+
+    const drop = $("drop");
+    drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("dragging"); });
+    drop.addEventListener("dragleave", () => drop.classList.remove("dragging"));
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault();
+      drop.classList.remove("dragging");
+      if (!e.dataTransfer.files.length) return;
+      fileInput.files = e.dataTransfer.files;
+      useFile(fileInput.files[0]);
     });
 
-    analyzeBtn.addEventListener("click", async () => {
+    function useFile(file) {
+      resetResults();
+      analyzeBtn.disabled = !file;
+      if (!file) return;
+      $("drop-title").textContent = file.name;
+      $("drop-hint").textContent = `${(file.size / 1024 / 1024).toFixed(1)} MB · click to choose another file`;
+      const icon = $("drop-icon");
+      if (file.type.startsWith("image/")) {
+        const img = el("img");
+        img.src = URL.createObjectURL(file);
+        img.alt = "";
+        icon.replaceChildren(img);
+      } else {
+        icon.innerHTML = DOC_ICON;
+      }
+    }
+
+    // ---------- Analyze ----------
+    $("intake").addEventListener("submit", async (event) => {
+      event.preventDefault();
       const file = fileInput.files[0];
       if (!file) return;
       resetResults();
-      analyzeBtn.disabled = true;
-      $("status").classList.add("loading");
+      setBusy(true);
+      showSkeleton();
 
       const form = new FormData();
       form.append("file", file);
@@ -159,151 +349,223 @@
         if (!res.ok) throw new Error(friendlyError(res.status, data.error));
         showResults(data);
       } catch (err) {
+        hide($("label"));
         $("error").textContent = err.message.startsWith("Failed to fetch")
-          ? "Could not reach the server. Is it running?"
+          ? "Could not reach the server. Check that the app is still running, then try again."
           : err.message;
         show($("error"));
       } finally {
-        analyzeBtn.disabled = false;
-        $("status").classList.remove("loading");
+        setBusy(false);
       }
     });
+
+    function setBusy(busy) {
+      analyzeBtn.disabled = busy;
+      analyzeBtn.classList.toggle("busy", busy);
+      $("analyze-text").textContent = busy ? "Analyzing…" : "Analyze";
+      $("busy-note").classList.toggle("hidden", !busy);
+    }
+
+    function friendlyError(status, message) {
+      if (status === 400) return message || "This file type is not supported. Please use a JPG, PNG, WEBP or PDF.";
+      if (status === 413) return "This file is too big. Please upload a file under 10 MB.";
+      if (status === 502) return "The reading service is busy or unavailable. Please try again in a minute.";
+      return message || "Something went wrong. Please try again.";
+    }
+
+    function resetResults() {
+      for (const id of ["error", "label", "results", "emergency", "stamp"]) hide($(id));
+    }
+
+    function showSkeleton() {
+      const label = $("label");
+      label.classList.add("skeleton");
+      label.classList.remove("reveal");
+      $("label-meta").replaceChildren(el("span"));
+      for (const id of ["f-condition", "f-severity", "f-specialist", "f-action"]) $(id).replaceChildren();
+      $("more-link").textContent = "";
+      show(label);
+    }
+
+    // ---------- Results ----------
+    function showResults(data) {
+      const rules = data.rules;
+      const explanation = data.explanation;
+
+      if (rules.emergency) show($("emergency"));
+      fillLabel(data);
+
+      // Explanation (may be missing if the text model failed)
+      $("summary").textContent = explanation
+        ? explanation.summary
+        : "The plain-English explanation is not available right now. The rule book result above is complete.";
+      $("summary").classList.toggle("muted", !explanation);
+
+      // Finding sheets
+      const perFinding = {};
+      for (const p of (explanation && explanation.per_finding) || []) perFinding[p.rule_id] = p.explanation;
+      const sheets = $("sheets");
+      sheets.replaceChildren(...rules.findings.map((f) => findingSheet(f, perFinding[f.rule_id])));
+      if (!rules.findings.length) {
+        const p = el("p", rules.out_of_scope ? "No findings: this report is outside the rule book's scope." : "No abnormal values were found by the checks for this report.");
+        p.className = "muted";
+        sheets.replaceChildren(p);
+      }
+
+      const questions = (explanation && explanation.questions_to_ask_doctor) || [];
+      fillList($("questions"), questions);
+      $("questions-box").classList.toggle("hidden", questions.length === 0);
+
+      showExtracted(data.extracted);
+      $("raw").textContent = JSON.stringify(data, null, 2);
+      show($("results"));
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function topFinding(findings) {
+      let top = null;
+      for (const f of findings) {
+        if (!top || SEVERITY_ORDER.indexOf(f.severity) > SEVERITY_ORDER.indexOf(top.severity)) top = f;
+      }
+      return top;
+    }
+
+    function fillLabel(data) {
+      const rules = data.rules;
+      const x = data.extracted;
+      const p = x.patient || {};
+      const meta = [
+        ["Report", (x.report_type || "unknown").toUpperCase()],
+        ["Lab", x.lab_name || "—"],
+        ["Date", x.report_date || "—"],
+        ["Age / sex", `${p.age ?? "—"} / ${p.sex || "—"}`],
+      ];
+      $("label-meta").replaceChildren(...meta.map(([k, v]) => { const s = el("span", k + " "); s.append(el("b", v)); return s; }));
+
+      const label = $("label");
+      label.classList.remove("skeleton");
+
+      if (rules.out_of_scope) {
+        setField("f-condition", "Outside the rule book's scope");
+        setField("f-severity", plate("none", "Not checked"));
+        setField("f-specialist", "A doctor");
+        setField("f-action", rules.message);
+        $("more-link").textContent = "";
+      } else {
+        const top = topFinding(rules.findings);
+        const severity = rules.overall_severity;
+        if (top) {
+          setField("f-condition", top.condition, top.label);
+          setField("f-specialist", top.specialist_title || "No specialist needed", top.follow_up_title ? "then " + top.follow_up_title : null);
+          setField("f-action", top.action);
+        } else {
+          setField("f-condition", "No abnormal values found");
+          setField("f-specialist", "No specialist needed");
+          setField("f-action", rules.overall_action);
+        }
+        setField("f-severity", plate(severity, rules.overall_label.replace(" - ", " · ")));
+        const more = rules.findings.length - 1;
+        $("more-link").textContent = more > 0 ? `${more} more finding${more > 1 ? "s" : ""} below` : "";
+      }
+
+      $("stamp").classList.toggle("hidden", !rules.emergency);
+      show(label);
+      label.classList.remove("reveal");
+      void label.offsetWidth;  // restart the reveal animation
+      label.classList.add("reveal");
+    }
+
+    function setField(id, main, sub) {
+      const dd = $(id);
+      dd.replaceChildren(typeof main === "string" ? document.createTextNode(main) : main);
+      if (sub) { const s = el("span", sub); s.className = "sub"; dd.append(s); }
+    }
+
+    function plate(severity, text) {
+      const s = el("span", text);
+      s.className = "plate sev-" + severity;
+      return s;
+    }
+
+    function findingSheet(f, explanationText) {
+      const sheet = el("article");
+      sheet.className = "sheet";
+
+      const tab = el("div", TAB_NAMES[f.specialist] || "Check");
+      tab.className = "tab t-" + f.severity;
+      tab.setAttribute("aria-hidden", "true");
+
+      const head = el("div");
+      head.className = "sheet-head";
+      head.append(el("h3", f.condition), plate(f.severity, capitalize(f.severity)));
+
+      const facts = el("dl");
+      facts.className = "facts";
+      const rows = [
+        f.value !== null ? ["Value", formatValue(f.value, f.unit)] : ["Based on", f.test.split(" + ").join(", ")],
+        ["Result", f.label],
+        ...(f.follow_up_title
+          ? [["See now", f.specialist_title], ["After emergency care", f.follow_up_title]]
+          : [["See", f.specialist_title]]),
+      ];
+      for (const [name, text] of rows) {
+        if (!text) continue;
+        const wrap = el("div");
+        wrap.append(el("dt", name), el("dd", String(text)));
+        facts.append(wrap);
+      }
+
+      const action = el("p");
+      action.append(el("strong", "What to do: "), document.createTextNode(f.action));
+
+      sheet.append(tab, head, facts, action);
+      const text = explanationText || f.explain;
+      if (text) sheet.append(el("p", text));
+      if (f.note) { const n = el("p", f.note); n.className = "note"; sheet.append(n); }
+      return sheet;
+    }
+
+    function formatValue(value, unit) {
+      if (!unit) return String(value);
+      const pretty = unit.replace("10^3/uL", "×10³/µL").replace("10^6/uL", "×10⁶/µL")
+                         .replace("1.73m2", "1.73 m²").replace("uL", "µL");
+      return unit === "%" ? `${value}%` : `${value} ${pretty}`;
+    }
+
+    function showExtracted(x) {
+      const tbody = $("tests");
+      tbody.replaceChildren();
+      for (const t of x.tests || []) {
+        const row = el("tr");
+        if (t.flag) row.className = "flagged";
+        const cells = [t.section, t.name, t.value, t.unit, t.reference_range];
+        cells.forEach((v, i) => { const td = el("td", v ?? ""); if (i === 2) td.className = "num"; row.append(td); });
+        const flagCell = el("td");
+        if (t.flag) { const b = el("span", t.flag); b.className = "flag"; flagCell.append(b); }
+        row.append(flagCell);
+        tbody.append(row);
+      }
+      fillList($("warnings"), x.warnings || []);
+      $("warnings-box").classList.toggle("hidden", !(x.warnings || []).length);
+      const m = x.meta || {};
+      $("meta").textContent = `Read by ${m.model} · ${m.pages} page(s) · ${m.time_ms} ms · tokens in/out ${m.input_tokens}/${m.output_tokens}`;
+      hide($("raw"));
+      $("toggle-json").textContent = "Show raw JSON";
+    }
 
     $("toggle-json").addEventListener("click", () => {
       $("raw").classList.toggle("hidden");
       $("toggle-json").textContent = $("raw").classList.contains("hidden") ? "Show raw JSON" : "Hide raw JSON";
     });
 
-    function friendlyError(status, message) {
-      if (status === 400) return message || "This file type is not supported. Please use JPG, PNG, WEBP or PDF.";
-      if (status === 413) return "The file is too big. Please upload a file under 10 MB.";
-      if (status === 502) return "The reading service is busy or unavailable. Please try again in a minute.";
-      return message || "Something went wrong. Please try again.";
-    }
-
-    function resetResults() {
-      for (const id of ["error", "results", "emergency"]) hide($(id));
-    }
-
-    function showResults(data) {
-      const rules = data.rules;
-      const explanation = data.explanation;
-
-      // 1. Emergency banner first
-      if (rules.emergency) {
-        show($("emergency"));
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      // 2. Overall severity banner
-      const overall = $("overall");
-      overall.innerHTML = "";
-      if (rules.out_of_scope) {
-        overall.className = "banner sev-mild";
-        overall.append(el("h2", "Please show this report to a doctor"), el("p", rules.message));
-      } else {
-        overall.className = "banner sev-" + rules.overall_severity;
-        overall.append(el("h2", "Overall: " + rules.overall_label), el("p", rules.overall_action));
-      }
-
-      // 3. Explanation summary (optional: the explanation model may have failed)
-      $("summary").textContent = explanation ? explanation.summary : "";
-      $("explanation").classList.toggle("hidden", !explanation);
-
-      // 4. One card per finding
-      const perFinding = {};
-      for (const p of (explanation && explanation.per_finding) || []) perFinding[p.rule_id] = p.explanation;
-      const box = $("findings");
-      box.innerHTML = "";
-      if (!rules.out_of_scope && rules.findings.length === 0) {
-        box.append(card([el("p", "No abnormal values were found by the checks for this report.")]));
-      }
-      for (const f of rules.findings) box.append(findingCard(f, perFinding[f.rule_id]));
-
-      // 5. Questions to ask the doctor
-      const questions = (explanation && explanation.questions_to_ask_doctor) || [];
-      fillList($("questions"), questions);
-      $("questions-box").classList.toggle("hidden", questions.length === 0);
-
-      // 6. Extracted values (collapsible)
-      showExtracted(data.extracted);
-      $("raw").textContent = JSON.stringify(data, null, 2);
-
-      show($("results"));
-    }
-
-    function findingCard(f, explanationText) {
-      const head = el("div");
-      head.className = "finding-head";
-      const badge = el("span", capitalize(f.severity));
-      badge.className = "badge sev-" + f.severity;
-      head.append(el("h3", f.condition), badge);
-
-      const details = el("dl");
-      const value = f.value === null ? null : f.value + (f.unit && f.unit !== "%" ? " " + f.unit : f.unit || "");
-      // Critical findings: emergency first, then the specialist to see afterwards.
-      const doctorRows = f.follow_up_title
-        ? [["See now", f.specialist_title], ["After emergency care", f.follow_up_title]]
-        : [["See", f.specialist_title]];
-      for (const [name, text] of [["Result", f.label], ["Value", value],
-                                  ...doctorRows, ["What to do", f.action]]) {
-        if (text === null || text === undefined || text === "") continue;
-        details.append(el("dt", name), el("dd", String(text)));
-      }
-
-      const parts = [head, details];
-      const text = explanationText || f.explain;
-      if (text) parts.push(el("p", text));
-      if (f.note) { const n = el("p", f.note); n.className = "note"; parts.push(n); }
-      const c = card(parts);
-      c.classList.add("finding", "border-" + f.severity);
-      return c;
-    }
-
-    function showExtracted(x) {
-      const p = x.patient || {};
-      $("report-info").textContent = [
-        "Type: " + (x.report_type || "unknown").toUpperCase(),
-        "Lab: " + (x.lab_name || "—"),
-        "Date: " + (x.report_date || "—"),
-        "Age/Sex: " + (p.age ?? "—") + " / " + (p.sex || "—"),
-      ].join("  ·  ");
-
-      const tbody = $("tests");
-      tbody.innerHTML = "";
-      for (const t of x.tests || []) {
-        const row = document.createElement("tr");
-        if (t.flag) row.className = "flagged";
-        for (const v of [t.section, t.name, t.value, t.unit, t.reference_range, t.flag]) {
-          row.append(el("td", v ?? ""));
-        }
-        tbody.append(row);
-      }
-      fillList($("warnings"), x.warnings || []);
-      $("warnings-box").classList.toggle("hidden", !(x.warnings || []).length);
-
-      const m = x.meta || {};
-      $("meta").textContent = `Model: ${m.model} · Pages: ${m.pages} · ${m.time_ms} ms · Tokens in/out: ${m.input_tokens}/${m.output_tokens}`;
-      $("raw").classList.add("hidden");
-      $("toggle-json").textContent = "Show raw JSON";
-    }
-
-    // Small helpers. textContent is used everywhere so model text can never inject HTML.
+    // ---------- Small helpers (textContent everywhere: model text can never inject HTML) ----------
     function el(tag, text) {
       const e = document.createElement(tag);
-      if (text !== undefined) e.textContent = text;
+      if (text !== undefined && text !== null) e.textContent = text;
       return e;
     }
-    function card(children) {
-      const c = el("div");
-      c.className = "card";
-      c.append(...children);
-      return c;
-    }
-    function fillList(list, items) {
-      list.innerHTML = "";
-      for (const item of items) list.append(el("li", item));
-    }
+    function fillList(list, items) { list.replaceChildren(...items.map((i) => el("li", i))); }
     function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
     function show(e) { e.classList.remove("hidden"); }
     function hide(e) { e.classList.add("hidden"); }

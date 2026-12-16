@@ -1,4 +1,4 @@
-# Lab Report Reader (v1)
+# Lab Report AI
 
 Upload a photo or PDF of a lab report (CBC, LFT, RFT, Sugar, Dengue). A Groq vision model
 reads it and returns the tests as JSON, shown in a table.
